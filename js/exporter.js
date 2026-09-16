@@ -51,8 +51,13 @@ class SlikExporter {
       };
     }
 
+    const bprProfile = (typeof BprConfigManager !== "undefined")
+      ? BprConfigManager.getProfile()
+      : (window.BPR_DEFAULT_CONFIG || { nama: "PT BPR MITRA SEJAHTERA BERSAMA" });
+    const bprNamaUpper = (bprProfile.nama || "PT BPR MITRA SEJAHTERA BERSAMA").toUpperCase();
+
     const wb = new ExcelJS.Workbook();
-    wb.creator = "SLIK OJK Analyzer - PT BPR Mitra Sejahtera Bersama";
+    wb.creator = `SLIK OJK Analyzer - ${bprNamaUpper}`;
     wb.lastModifiedBy = "Komite Kredit BPR";
     wb.created = new Date();
     wb.modified = new Date();
@@ -148,7 +153,7 @@ class SlikExporter {
     // Header Lembaga
     ws1.mergeCells("B2:H2");
     const t1 = ws1.getCell("B2");
-    t1.value = "PT BPR MITRA SEJAHTERA BERSAMA";
+    t1.value = bprNamaUpper;
     t1.font = FONT_TITLE;
 
     ws1.mergeCells("B3:H3");
@@ -159,7 +164,8 @@ class SlikExporter {
     ws1.mergeCells("B4:H4");
     const t3 = ws1.getCell("B4");
     const tglCetak = new Date().toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
-    t3.value = `Tanggal Analisis: ${tglCetak}  |  No. Ref: ${metadata.nomorReferensi || "-"}  |  Klasifikasi: RAHASIA (INTERNAL BANK)`;
+    const bprMetaLine = [bprProfile.alamat, bprProfile.kota ? `Kota ${bprProfile.kota}` : "", bprProfile.telepon ? `Telp: ${bprProfile.telepon}` : ""].filter(Boolean).join(" • ");
+    t3.value = `Tanggal Analisis: ${tglCetak}  |  ${bprMetaLine ? bprMetaLine + "  |  " : ""}No. Ref: ${metadata.nomorReferensi || "-"}  |  Klasifikasi: RAHASIA (INTERNAL BANK)`;
     t3.font = FONT_META;
     ws1.getRow(2).height = 22;
     ws1.getRow(3).height = 18;
@@ -484,7 +490,7 @@ class SlikExporter {
     // Banner Sheet 2
     ws2.mergeCells("A1:R1");
     const h2_1 = ws2.getCell("A1");
-    h2_1.value = "PT BPR MITRA SEJAHTERA BERSAMA - DAFTAR RINCIAN FASILITAS KREDIT AKTIF";
+    h2_1.value = `${bprNamaUpper} - DAFTAR RINCIAN FASILITAS KREDIT AKTIF`;
     h2_1.font = FONT_TITLE;
 
     ws2.mergeCells("A2:R2");
@@ -647,7 +653,7 @@ class SlikExporter {
 
       ws3.mergeCells("A1:I1");
       const h3_1 = ws3.getCell("A1");
-      h3_1.value = "PT BPR MITRA SEJAHTERA BERSAMA - RIWAYAT FASILITAS KREDIT LUNAS";
+      h3_1.value = `${bprNamaUpper} - RIWAYAT FASILITAS KREDIT LUNAS`;
       h3_1.font = FONT_TITLE;
 
       ws3.mergeCells("A2:I2");
@@ -815,10 +821,12 @@ class SlikExporter {
    */
   static exportWithSheetJs(analyzedData, dsrData) {
     const { debitur = {}, metadata = {}, ringkasan = {}, fasilitasAktif = [], fasilitasLunas = [] } = analyzedData;
-    const wb = XLSX.utils.book_new();
-    const rows = [];
+    const bprProfile = (typeof BprConfigManager !== "undefined")
+      ? BprConfigManager.getProfile()
+      : (window.BPR_DEFAULT_CONFIG || { nama: "PT BPR MITRA SEJAHTERA BERSAMA" });
+    const bprNamaUpper = (bprProfile.nama || "PT BPR MITRA SEJAHTERA BERSAMA").toUpperCase();
 
-    rows.push(["PT BPR MITRA SEJAHTERA BERSAMA"]);
+    rows.push([bprNamaUpper]);
     rows.push(["NOTA RINGKASAN ANALISA SLIK OJK (iDeb)"]);
     rows.push(["Tanggal Cetak: " + new Date().toLocaleDateString("id-ID") + " | Ref: " + (metadata.nomorReferensi || "-")]);
     rows.push([]);

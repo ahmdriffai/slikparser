@@ -117,6 +117,121 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // ==========================================
+  // PENGATURAN PROFIL & KOP BPR
+  // ==========================================
+  const btnOpenBprModal = document.getElementById("btn-open-bpr-modal");
+  const sidebarBprBtn = document.getElementById("sidebar-bpr-btn");
+  const bprModal = document.getElementById("bpr-modal");
+  const btnCloseBprModal = document.getElementById("btn-close-bpr-modal");
+  const btnCancelBprProfile = document.getElementById("btn-cancel-bpr-profile");
+  const btnResetBprProfile = document.getElementById("btn-reset-bpr-profile");
+  const formBprProfile = document.getElementById("form-bpr-profile");
+
+  const cfgNama = document.getElementById("cfg-bpr-nama");
+  const cfgAlamat = document.getElementById("cfg-bpr-alamat");
+  const cfgKota = document.getElementById("cfg-bpr-kota");
+  const cfgTelp = document.getElementById("cfg-bpr-telepon");
+  const cfgIzin = document.getElementById("cfg-bpr-izin");
+  const cfgAo = document.getElementById("cfg-pejabat-ao");
+  const cfgAnalis = document.getElementById("cfg-pejabat-analis");
+  const cfgKabag = document.getElementById("cfg-pejabat-kabag");
+  const cfgKomite = document.getElementById("cfg-pejabat-komite");
+
+  function populateBprForm(profile) {
+    if (!profile) return;
+    if (cfgNama) cfgNama.value = profile.nama || "";
+    if (cfgAlamat) cfgAlamat.value = profile.alamat || "";
+    if (cfgKota) cfgKota.value = profile.kota || "";
+    if (cfgTelp) cfgTelp.value = profile.telepon || "";
+    if (cfgIzin) cfgIzin.value = profile.izinOjk || "";
+    if (cfgAo) cfgAo.value = (profile.pejabat && profile.pejabat.ao) || "";
+    if (cfgAnalis) cfgAnalis.value = (profile.pejabat && profile.pejabat.analis) || "";
+    if (cfgKabag) cfgKabag.value = (profile.pejabat && profile.pejabat.kabag) || "";
+    if (cfgKomite) cfgKomite.value = (profile.pejabat && profile.pejabat.komite) || "";
+  }
+
+  function openBprModal() {
+    if (!bprModal) return;
+    if (typeof BprConfigManager !== "undefined") {
+      populateBprForm(BprConfigManager.getProfile());
+    }
+    bprModal.classList.remove("hidden");
+    if (cfgNama) cfgNama.focus();
+  }
+
+  function closeBprModal() {
+    if (bprModal) {
+      bprModal.classList.add("hidden");
+    }
+  }
+
+  if (btnOpenBprModal) btnOpenBprModal.addEventListener("click", openBprModal);
+  if (sidebarBprBtn) {
+    sidebarBprBtn.addEventListener("click", openBprModal);
+    sidebarBprBtn.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openBprModal();
+      }
+    });
+  }
+
+  if (btnCloseBprModal) btnCloseBprModal.addEventListener("click", closeBprModal);
+  if (btnCancelBprProfile) btnCancelBprProfile.addEventListener("click", closeBprModal);
+
+  if (bprModal) {
+    bprModal.addEventListener("click", (e) => {
+      if (e.target === bprModal) closeBprModal();
+    });
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && bprModal && !bprModal.classList.contains("hidden")) {
+      closeBprModal();
+    }
+  });
+
+  if (btnResetBprProfile) {
+    btnResetBprProfile.addEventListener("click", () => {
+      if (confirm("Kembalikan profil BPR ke konfigurasi default kantor?")) {
+        if (typeof BprConfigManager !== "undefined") {
+          const def = BprConfigManager.resetProfile();
+          populateBprForm(def);
+        }
+      }
+    });
+  }
+
+  if (formBprProfile) {
+    formBprProfile.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const updated = {
+        nama: (cfgNama ? cfgNama.value.trim() : "") || window.BPR_DEFAULT_CONFIG.nama,
+        alamat: cfgAlamat ? cfgAlamat.value.trim() : "",
+        kota: cfgKota ? cfgKota.value.trim() : "",
+        telepon: cfgTelp ? cfgTelp.value.trim() : "",
+        izinOjk: cfgIzin ? cfgIzin.value.trim() : "",
+        pejabat: {
+          ao: cfgAo ? cfgAo.value.trim() : "",
+          analis: cfgAnalis ? cfgAnalis.value.trim() : "",
+          kabag: cfgKabag ? cfgKabag.value.trim() : "",
+          komite: cfgKomite ? cfgKomite.value.trim() : ""
+        }
+      };
+
+      if (typeof BprConfigManager !== "undefined") {
+        BprConfigManager.saveProfile(updated);
+      }
+      closeBprModal();
+    });
+  }
+
+  // Sinkronisasi inisial profil BPR saat pertama dimuat
+  if (typeof BprConfigManager !== "undefined") {
+    BprConfigManager.applyToDOM();
+  }
+
   // DSR Live Calculation Listeners
   [inputPenghasilan, inputPlafonBpr, inputBungaBpr, inputTenorBpr].forEach((elem) => {
     if (elem) {

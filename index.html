@@ -27,14 +27,14 @@
     <a href="kamus.html#dsr-dan-takeover">Memahami DSR <svg class="icon " aria-hidden="true"><use href="#i-arrowUp"></use></svg></a>
   </div>
   <div class="sidebar-bottom"><div class="local-card"><svg class="icon " aria-hidden="true"><use href="#i-shield"></use></svg><strong>Dokumen tetap di perangkat Anda.</strong><p>Analisis PDF langsung, tanpa unggah ke server.</p><span><i></i> Pemrosesan lokal</span></div>
-    <div class="workspace-profile"><span class="workspace-avatar">BPR</span><div><strong>Ruang kerja BPR</strong><small>Analisis kredit profesional</small></div></div>
+    <div class="workspace-profile" id="sidebar-bpr-btn" role="button" tabindex="0" title="Klik untuk mengubah profil & identitas BPR"><span class="workspace-avatar" id="sidebar-bpr-avatar">BPR</span><div><strong id="sidebar-bpr-name">Ruang kerja BPR</strong><small>Analisis kredit profesional &bull; Ubah ⚙️</small></div></div>
   </div>
-</aside><div class="app-shell"><header class="topbar no-print" id="navbar-header"><div class="breadcrumbs"><svg class="icon " aria-hidden="true"><use href="#i-grid"></use></svg><span>Ruang kerja</span><span class="breadcrumb-divider">/</span><strong>Dashboard</strong></div><div class="topbar-meta"><span class="local-status"><i></i> Lokal di perangkat</span><span class="topbar-date"><svg class="icon " aria-hidden="true"><use href="#i-calendar"></use></svg><time id="workspace-date"></time></span></div></header><main id="main-content" class="workspace-main"><section id="welcome-hero">
+</aside><div class="app-shell"><header class="topbar no-print" id="navbar-header"><div class="breadcrumbs"><svg class="icon " aria-hidden="true"><use href="#i-grid"></use></svg><span>Ruang kerja</span><span class="breadcrumb-divider">/</span><strong>Dashboard</strong></div><div class="topbar-meta"><button type="button" id="btn-open-bpr-modal" class="btn btn-quiet" style="min-height: 32px; padding: 6px 12px; font-size: 11px; gap: 6px; border-radius: 7px; font-weight: 700; border-color: #cbdad1; background: #fff;" title="Ubah Nama BPR, Alamat Kantor & Kop Surat"><svg class="icon" aria-hidden="true" style="color: #1a7c5e;"><use href="#i-bank"></use></svg><span>Profil BPR</span></button><span class="local-status"><i></i> Lokal di perangkat</span><span class="topbar-date"><svg class="icon " aria-hidden="true"><use href="#i-calendar"></use></svg><time id="workspace-date"></time></span></div></header><main id="main-content" class="workspace-main"><section id="welcome-hero">
  <div class="page-heading"><div><div class="eyebrow">RUANG KERJA ANDA</div><h1>Dashboard analisis</h1></div><a href="kamus.html" class="text-link">Panduan penggunaan <svg class="icon " aria-hidden="true"><use href="#i-arrowUp"></use></svg></a></div>
  <div class="dashboard-hero"><div class="hero-copy"><div class="hero-tag"><span></span> PERSPEKTIF BARU ANALISIS KREDIT</div><h2>Dari dokumen rumit,<br>jadi <em>insight yang jelas.</em></h2><p>Pahami profil dan kewajiban debitur. Temukan gambaran kredit yang utuh, tanpa membaca setiap halaman secara manual.</p><a href="#upload-panel" class="btn btn-dark">Mulai analisis <svg class="icon " aria-hidden="true"><use href="#i-arrow"></use></svg></a><span class="hero-caption">Satu dokumen. Banyak pemahaman.</span></div><div class="hero-visual" aria-hidden="true"><div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div><div class="report-preview"><div class="preview-header"><span class="preview-logo"><svg class="icon " aria-hidden="true"><use href="#i-chart"></use></svg></span><span>RINGKASAN KREDIT<small>Gambaran dalam satu pandangan</small></span><span class="preview-dots">•••</span></div><div class="preview-metric"><span>Total baki debet</span><strong>Rp <i>•••.•••.•••</i></strong></div><div class="preview-chart"><span style="--bar:38%"></span><span style="--bar:60%"></span><span style="--bar:47%"></span><span style="--bar:78%"></span><span style="--bar:65%"></span><span style="--bar:92%"></span><span style="--bar:76%"></span><span style="--bar:55%"></span><span style="--bar:42%"></span></div><div class="preview-bottom"><span><i></i> Fasilitas kredit</span><span>Ringkasan terstruktur</span></div></div><div class="floating-note"><svg class="icon " aria-hidden="true"><use href="#i-check"></use></svg><div>Lebih mudah dipahami<small>Fokus pada hal yang berarti.</small></div></div><span class="illustration-label">ILUSTRASI ANALISIS</span></div></div>
  <div class="workflow-strip"><div><span>01</span><strong>Unggah dokumen</strong><small>PDF iDeb SLIK Anda</small></div><svg class="icon " aria-hidden="true"><use href="#i-chevron"></use></svg><div><span>02</span><strong>Temukan ringkasannya</strong><small>Profil & fasilitas kredit</small></div><svg class="icon " aria-hidden="true"><use href="#i-chevron"></use></svg><div><span>03</span><strong>Lanjutkan analisis</strong><small>Simulasi, export & cetak</small></div></div>
   <div class="upload-grid"><section class="upload-panel" id="upload-panel"><div class="panel-heading"><div class="panel-title"><svg class="icon " aria-hidden="true"><use href="#i-file"></use></svg><h2>Mulai dari dokumen Anda</h2></div><span class="file-tag">PDF iDeb</span></div><input type="file" id="file-input" class="hidden" accept=".pdf" aria-label="Pilih dokumen PDF SLIK"><div id="dropzone-area" class="dropzone" role="button" tabindex="0" aria-label="Pilih atau seret dokumen PDF SLIK"><div class="upload-symbol"><svg class="icon " aria-hidden="true"><use href="#i-upload"></use></svg></div><h3>Tarik & lepas dokumen di sini</h3><p>atau pilih file PDF dari perangkat Anda</p><span class="btn btn-primary"><svg class="icon " aria-hidden="true"><use href="#i-file"></use></svg> Pilih dokumen PDF</span></div><div class="upload-note"><svg class="icon " aria-hidden="true"><use href="#i-lock"></use></svg><span>Dokumen diproses lokal di browser. Butuh file uji coba? <a href="sample/CONTOH_DOKUMEN_SLIK_OJK_RESMI.pdf" download="CONTOH_DOKUMEN_SLIK_OJK_RESMI.pdf" style="color: #2563eb; font-weight: 700; text-decoration: underline;">Unduh Sampel PDF SLIK</a></span></div></section>
-  <aside class="demo-panel"><span class="demo-icon"><svg class="icon " aria-hidden="true"><use href="#i-spark"></use></svg></span><span class="eyebrow">KENALI FITURNYA</span><h2>Eksplorasi dulu.<br> Analisis kemudian.</h2><p>Belum menyiapkan dokumen? Jelajahi dashboard dengan data simulasi yang sudah tersedia.</p><button type="button" id="btn-sample-data" class="btn btn-demo"><svg class="icon " aria-hidden="true"><use href="#i-play"></use></svg> Coba data simulasi <svg class="icon " aria-hidden="true"><use href="#i-arrow"></use></svg></button><a href="sample/CONTOH_DOKUMEN_SLIK_OJK_RESMI.pdf" download="CONTOH_DOKUMEN_SLIK_OJK_RESMI.pdf" class="btn btn-quiet" style="margin-top: 8px; width: 100%; justify-content: center; gap: 8px; font-weight: 700; border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.14); color: #fff;" title="Unduh file PDF resmi sampel SLIK OJK untuk simulasi upload"><svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg> Unduh File PDF Sampel OJK</a><span class="demo-caption">Tanpa dokumen &middot; Langsung mencoba</span><a href="kamus.html#ikhtisar-slik" class="demo-guide">Baru mengenal SLIK? <svg class="icon " aria-hidden="true"><use href="#i-arrowUp"></use></svg></a></aside></div>
+  <aside class="demo-panel"><span class="demo-icon"><svg class="icon " aria-hidden="true"><use href="#i-spark"></use></svg></span><span class="eyebrow">KENALI FITURNYA</span><h2>Eksplorasi dulu.<br> Analisis kemudian.</h2><p>Belum menyiapkan dokumen? Jelajahi dashboard dengan data simulasi yang sudah tersedia.</p><button type="button" id="btn-sample-data" class="btn btn-demo"><svg class="icon " aria-hidden="true"><use href="#i-play"></use></svg> Coba data simulasi <svg class="icon " aria-hidden="true"><use href="#i-arrow"></use></svg></button><a href="sample/CONTOH_DOKUMEN_SLIK_OJK_RESMI.pdf" download="CONTOH_DOKUMEN_SLIK_OJK_RESMI.pdf" class="btn btn-sample-download" title="Unduh file PDF resmi sampel SLIK OJK untuk simulasi upload"><svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg> Unduh File PDF Sampel OJK</a><span class="demo-caption">Tanpa dokumen &middot; Langsung mencoba</span><a href="kamus.html#ikhtisar-slik" class="demo-guide">Baru mengenal SLIK? <svg class="icon " aria-hidden="true"><use href="#i-arrowUp"></use></svg></a></aside></div>
  <div class="feature-row"><div><svg class="icon " aria-hidden="true"><use href="#i-chart"></use></svg><span><strong>Gambaran kredit lengkap</strong><small>Baki debet, fasilitas, dan kolektibilitas.</small></span></div><div><svg class="icon " aria-hidden="true"><use href="#i-calculator"></use></svg><span><strong>Simulasi lebih terarah</strong><small>Hitung DSR dan rencana take-over.</small></span></div><div><svg class="icon " aria-hidden="true"><use href="#i-download"></use></svg><span><strong>Siap untuk langkah berikutnya</strong><small>Export Excel atau cetak nota analisis.</small></span></div></div>
 </section>    <!-- RESULTS SECTION (HIDDEN INITIALLY) -->
     <div id="results-container" class="hidden space-y-6"><div class="results-heading no-print"><div><div class="eyebrow">DASHBOARD ANALISIS</div><h1>Setiap angka, lebih bermakna.</h1><p>Profil, kewajiban, dan gambaran kredit dalam satu tampilan.</p></div><div id="action-buttons" class="report-actions"><button id="btn-privacy-mode" class="btn btn-quiet" aria-pressed="false" title="Samarkan nama dan NIK pada tampilan"><svg class="icon " aria-hidden="true"><use href="#i-eye"></use></svg><span>Privasi</span></button><button id="btn-print-nota" class="btn btn-quiet"><svg class="icon " aria-hidden="true"><use href="#i-print"></use></svg><span>Cetak</span></button><button id="btn-export-excel" class="btn btn-primary"><svg class="icon " aria-hidden="true"><use href="#i-download"></use></svg><span>Export Excel</span></button><button id="btn-reset" class="btn btn-icon" aria-label="Analisis dokumen baru" title="Analisis dokumen baru"><svg class="icon " aria-hidden="true"><use href="#i-reset"></use></svg></button></div></div>
@@ -43,7 +43,8 @@
       <header class="print-only print-header">
         <div class="print-header-inner">
           <div class="print-header-left">
-            <div class="print-bank-name">PT BPR MITRA SEJAHTERA BERSAMA</div>
+            <div class="print-bank-name" id="print-bank-name">PT BPR MITRA SEJAHTERA BERSAMA</div>
+            <div class="print-bank-meta" id="print-bank-meta">Jl. Slamet Riyadi No. 120 • Kota Surakarta • Telp: (0271) 712345 • Terdaftar &amp; Diawasi oleh Otoritas Jasa Keuangan (OJK)</div>
             <h1 class="print-doc-title">LEMBAR RESUME ANALISA SLIK OJK &amp; REKOMENDASI KREDIT</h1>
             <p class="print-doc-subtitle">Sistem Informasi Debitur (iDeb OJK) — Dokumen Lampiran Pengajuan Pinjaman</p>
           </div>
@@ -365,7 +366,7 @@
             <div class="print-sig-sub">Account Officer (AO)</div>
             <div class="print-sig-space"></div>
             <div class="print-sig-line"></div>
-            <div class="print-sig-name">( ............................................ )</div>
+            <div class="print-sig-name" id="print-sig-name-ao">( ............................................ )</div>
             <div class="print-sig-date">Tgl: .................................</div>
           </div>
           <div class="print-sig-col">
@@ -373,7 +374,7 @@
             <div class="print-sig-sub">Analis Kredit</div>
             <div class="print-sig-space"></div>
             <div class="print-sig-line"></div>
-            <div class="print-sig-name">( ............................................ )</div>
+            <div class="print-sig-name" id="print-sig-name-analis">( ............................................ )</div>
             <div class="print-sig-date">Tgl: .................................</div>
           </div>
           <div class="print-sig-col">
@@ -381,7 +382,7 @@
             <div class="print-sig-sub">Kepala Bagian Kredit</div>
             <div class="print-sig-space"></div>
             <div class="print-sig-line"></div>
-            <div class="print-sig-name">( ............................................ )</div>
+            <div class="print-sig-name" id="print-sig-name-kabag">( ............................................ )</div>
             <div class="print-sig-date">Tgl: .................................</div>
           </div>
           <div class="print-sig-col">
@@ -389,7 +390,7 @@
             <div class="print-sig-sub">Direksi / Komite Kredit</div>
             <div class="print-sig-space"></div>
             <div class="print-sig-line"></div>
-            <div class="print-sig-name">( ............................................ )</div>
+            <div class="print-sig-name" id="print-sig-name-komite">( ............................................ )</div>
             <div class="print-sig-date">Tgl: .................................</div>
           </div>
         </div>
@@ -397,5 +398,73 @@
 
     </div>
 
-<section id="pro-banner" class="pro-banner no-print"><div class="pro-mark"><svg class="icon " aria-hidden="true"><use href="#i-bank"></use></svg></div><div><span class="eyebrow">DIRANCANG UNTUK TIM ANDA</span><h2>Satu standar analisis untuk seluruh kantor.</h2><p>Sesuaikan template laporan dan kebutuhan kerja BPR Anda dengan SLIK Analyzer Pro.</p></div><a class="btn btn-quiet" href="https://wa.me/?text=Halo%20saya%20tertarik%20dengan%20Lisensi%20SLIK%20OJK%20Analyzer%20Pro%20untuk%20kantor%20BPR%20saya" target="_blank" rel="noopener noreferrer">Diskusikan kebutuhan <svg class="icon " aria-hidden="true"><use href="#i-arrowUp"></use></svg></a></section></main><footer id="app-footer" class="site-footer no-print"><div class="footer-left"><span class="footer-copy">&copy; 2026 <strong>Wasis Sarwo Estu</strong> <span class="footer-separator">|</span> <span class="footer-company">PT ESTU WEB HOST</span></span></div><div class="footer-center"><span class="badge-bpr-hebat"><svg class="icon" aria-hidden="true"><use href="#i-spark"></use></svg> Dibuat gratis untuk BPR Hebat</span></div><div class="footer-right"><span>SLIK OJK Analyzer &bull; BPR Edition</span></div></footer></div><div id="loading-overlay" class="loading-overlay hidden" role="status" aria-live="polite"><div class="loading-card"><span class="loading-spinner"></span><h2 id="loading-text">Sedang memproses dokumen...</h2><p>Menyusun data menjadi gambaran yang lebih jelas.</p><span><svg class="icon " aria-hidden="true"><use href="#i-shield"></use></svg> Pemrosesan lokal di perangkat Anda</span></div></div><script src="vendor/pdf.min.js"></script><script src="vendor/exceljs.min.js"></script><script src="vendor/xlsx.full.min.js"></script><script src="js/sample_data.js"></script><script src="js/slik_analyzer.js"></script><script src="js/slik_parser.js"></script><script src="js/exporter.js"></script><script src="js/ui.js"></script><script src="js/app.js"></script></body>
+<section id="pro-banner" class="pro-banner no-print"><div class="pro-mark"><svg class="icon " aria-hidden="true"><use href="#i-bank"></use></svg></div><div><span class="eyebrow">DIRANCANG UNTUK TIM ANDA</span><h2>Satu standar analisis untuk seluruh kantor.</h2><p>Sesuaikan template laporan dan kebutuhan kerja BPR Anda dengan SLIK Analyzer Pro.</p></div><a class="btn btn-quiet" href="https://wa.me/?text=Halo%20saya%20tertarik%20dengan%20Lisensi%20SLIK%20OJK%20Analyzer%20Pro%20untuk%20kantor%20BPR%20saya" target="_blank" rel="noopener noreferrer">Diskusikan kebutuhan <svg class="icon " aria-hidden="true"><use href="#i-arrowUp"></use></svg></a></section></main><footer id="app-footer" class="site-footer no-print"><div class="footer-left"><span class="footer-copy">&copy; 2026 <strong>Wasis Sarwo Estu</strong> <span class="footer-separator">|</span> <span class="footer-company">PT ESTU WEB HOST</span></span></div><div class="footer-center"><span class="badge-bpr-hebat"><svg class="icon" aria-hidden="true"><use href="#i-spark"></use></svg> Dibuat gratis untuk BPR Hebat</span></div><div class="footer-right"><span>SLIK OJK Analyzer &bull; BPR Edition</span></div></footer></div>  <!-- MODAL PENGATURAN PROFIL & KOP BPR -->
+  <div id="bpr-modal" class="bpr-modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="bpr-modal-title">
+    <div class="bpr-modal-card">
+      <div class="bpr-modal-header">
+        <h2 id="bpr-modal-title"><svg class="icon" aria-hidden="true"><use href="#i-bank"></use></svg> Profil &amp; Kop Surat BPR</h2>
+        <button type="button" id="btn-close-bpr-modal" class="bpr-modal-close" aria-label="Tutup dialog"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button>
+      </div>
+      <form id="form-bpr-profile">
+        <div class="bpr-modal-body">
+          <div class="bpr-form-group">
+            <label for="cfg-bpr-nama">Nama Resmi BPR <small>(Dicetak pada Kop Nota Analisis &amp; Excel)</small></label>
+            <input type="text" id="cfg-bpr-nama" required placeholder="Contoh: PT BPR MITRA SEJAHTERA BERSAMA">
+          </div>
+          
+          <div class="bpr-form-group">
+            <label for="cfg-bpr-alamat">Alamat Kantor BPR</label>
+            <input type="text" id="cfg-bpr-alamat" placeholder="Contoh: Jl. Slamet Riyadi No. 120">
+          </div>
+
+          <div class="bpr-form-grid-2">
+            <div class="bpr-form-group">
+              <label for="cfg-bpr-kota">Kota / Kabupaten</label>
+              <input type="text" id="cfg-bpr-kota" placeholder="Contoh: Surakarta">
+            </div>
+            <div class="bpr-form-group">
+              <label for="cfg-bpr-telepon">No. Telepon / Kontak</label>
+              <input type="text" id="cfg-bpr-telepon" placeholder="Contoh: (0271) 712345">
+            </div>
+          </div>
+
+          <div class="bpr-form-group">
+            <label for="cfg-bpr-izin">Keterangan Regulasi / Izin OJK</label>
+            <input type="text" id="cfg-bpr-izin" placeholder="Terdaftar &amp; Diawasi oleh Otoritas Jasa Keuangan (OJK)">
+          </div>
+
+          <div class="bpr-section-divider">
+            <div class="bpr-section-title">Nama Pejabat / Tim Analis Kredit <small style="font-weight: 500; text-transform: none; color: #8a9c92;">(Opsional, kosongkan bila tanda tangan basah)</small></div>
+            <div class="bpr-form-grid-2">
+              <div class="bpr-form-group">
+                <label for="cfg-pejabat-ao">Account Officer (AO)</label>
+                <input type="text" id="cfg-pejabat-ao" placeholder="Nama lengkap AO">
+              </div>
+              <div class="bpr-form-group">
+                <label for="cfg-pejabat-analis">Analis Kredit</label>
+                <input type="text" id="cfg-pejabat-analis" placeholder="Nama lengkap Analis">
+              </div>
+              <div class="bpr-form-group">
+                <label for="cfg-pejabat-kabag">Kepala Bagian Kredit</label>
+                <input type="text" id="cfg-pejabat-kabag" placeholder="Nama lengkap Kabag">
+              </div>
+              <div class="bpr-form-group">
+                <label for="cfg-pejabat-komite">Direksi / Komite Kredit</label>
+                <input type="text" id="cfg-pejabat-komite" placeholder="Nama lengkap Komite">
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="bpr-modal-footer">
+          <button type="button" id="btn-reset-bpr-profile" class="btn btn-quiet" style="font-size: 11px; min-height: 38px; padding: 8px 14px; border-color: #d1ded6;">Reset ke Default</button>
+          <div style="display: flex; gap: 8px;">
+            <button type="button" id="btn-cancel-bpr-profile" class="btn btn-quiet" style="font-size: 11px; min-height: 38px; padding: 8px 14px;">Batal</button>
+            <button type="submit" id="btn-save-bpr-profile" class="btn btn-primary" style="font-size: 11px; min-height: 38px; padding: 8px 18px;"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> Simpan Profil</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="loading-overlay" class="loading-overlay hidden" role="status" aria-live="polite"><div class="loading-card"><span class="loading-spinner"></span><h2 id="loading-text">Sedang memproses dokumen...</h2><p>Menyusun data menjadi gambaran yang lebih jelas.</p><span><svg class="icon " aria-hidden="true"><use href="#i-shield"></use></svg> Pemrosesan lokal di perangkat Anda</span></div></div><script src="vendor/pdf.min.js"></script><script src="vendor/exceljs.min.js"></script><script src="vendor/xlsx.full.min.js"></script><script src="js/config.js"></script><script src="js/sample_data.js"></script><script src="js/slik_analyzer.js"></script><script src="js/slik_parser.js"></script><script src="js/exporter.js"></script><script src="js/ui.js"></script><script src="js/app.js"></script></body>
 </html>

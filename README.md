@@ -98,7 +98,17 @@ Pilih salah satu cara yang paling nyaman di komputer Anda:
 
 ---
 
-### 3. Membaca Hasil & Menggunakan Fitur Analisis
+### 3. Pengaturan Identitas & Kop Profil BPR
+
+Untuk menyesuaikan nama BPR, alamat kantor, kontak, dan nama pejabat komite pada lembar cetak PDF maupun file Excel:
+- Klik tombol **"Profil BPR"** di bilah atas (*topbar*) atau klik kartu **Ruang Kerja BPR** di bilah sisi (*sidebar*).
+- Isi data resmi kantor BPR Anda (Nama BPR, Alamat, Kota, No. Telepon, Keterangan Pengawasan OJK, serta nama pejabat kredit jika diperlukan).
+- Klik **"Simpan Profil"**. Data otomatis tersimpan di peramban dan langsung diterapkan ke seluruh kop cetak dokumen resmi dan ekspor Excel.
+- Bila ingin mengatur profil baku secara sentral untuk seluruh jaringan kantor intranet/server XAMPP, ubah nilai `window.BPR_DEFAULT_CONFIG` di berkas `js/config.js`.
+
+---
+
+### 4. Membaca Hasil & Menggunakan Fitur Analisis
 
 - **Profil & Rekomendasi Awal:** Periksa data debitur pada kartu profil dan tinjau status risiko kolektibilitas terburuk.
 - **Tabel Fasilitas Kredit:** Tinjau rincian setiap fasilitas (Bank Umum, BPR, Multifinance, Paylater), suku bunga, baki debet, serta matriks kolektibilitas 12 bulan terakhir.
@@ -107,7 +117,7 @@ Pilih salah satu cara yang paling nyaman di komputer Anda:
 
 ---
 
-### 4. Ekspor dan Pencetakan
+### 5. Ekspor dan Pencetakan
 
 - **Export Excel:** Klik tombol **"Export Excel"** di sudut kanan atas untuk mengunduh laporan berformat `.xlsx` yang siap dilampirkan ke berkas komite kredit.
 - **Cetak Nota Analisa:** Klik tombol **"Cetak"** untuk mencetak resume analisa ke printer fisik atau menyimpannya sebagai file PDF cetak (disarankan menggunakan orientasi *Landscape* pada dialog cetak browser).
@@ -127,6 +137,7 @@ slikparser/
 │   └── utilities.css       # Utilitas tata letak responsif
 ├── js/
 │   ├── app.js              # Controller utama aplikasi & interaksi antarmuka
+│   ├── config.js           # Konfigurasi baku & pengelola profil identitas BPR
 │   ├── exporter.js         # Engine ekspor Excel multi-sheet (ExcelJS) & cetak
 │   ├── sample_data.js      # Data profil simulasi fiktif untuk uji coba cepat
 │   ├── slik_analyzer.js    # Perhitungan keuangan, logika DSR, & agregasi LJK
