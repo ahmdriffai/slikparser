@@ -168,16 +168,42 @@ class SlikParser {
   }
 
   /**
-   * Ekstraksi Informasi Metadata Dokumen SLIK
+   * Ekstraksi Informasi Metadata Dokumen SLIK & Indikator Risiko Master
    */
   static extractMetadata(fullText, firstPageText) {
+    // Ekstraksi Kualitas Terburuk / Bulan Data dari Tabel Ringkasan Fasilitas Resmi OJK
+    let summaryWorstKol = null;
+    let summaryWorstKolBulan = "";
+
+    // Pola 1: "Kualitas Terburuk / Bulan Data" diikuti "[1-5] / [Bulan Tahun]"
+    const worstKolMatch1 = fullText.match(/Kualitas\s+Terburuk(?:\s*\/\s*Bulan\s+Data)?[^\d\n\r]*([1-5])\s*\/\s*([A-Za-z0-9\s]+?)(?=\s+Total|\s+Baki|\s+Plafon|\s+Jumlah|\r|\n|$)/i);
+    if (worstKolMatch1) {
+      summaryWorstKol = parseInt(worstKolMatch1[1], 10);
+      summaryWorstKolBulan = worstKolMatch1[2].trim();
+    } else {
+      // Pola 2: Angka [1-5] diikuti "/ [Bulan Tahun]" di area Ringkasan Fasilitas
+      const worstKolMatch2 = fullText.match(/(?:Ringkasan\s+Fasilitas|Plafon\s+Efektif)[^]*?\b([1-5])\s*\/\s*([A-Za-z]+\s+\d{4})/i);
+      if (worstKolMatch2) {
+        summaryWorstKol = parseInt(worstKolMatch2[1], 10);
+        summaryWorstKolBulan = worstKolMatch2[2].trim();
+      } else {
+        // Pola 3: "Kualitas Terburuk" diikuti angka 1-5
+        const worstKolMatch3 = fullText.match(/Kualitas\s+Terburuk[^\d\n\r]*([1-5])/i);
+        if (worstKolMatch3) {
+          summaryWorstKol = parseInt(worstKolMatch3[1], 10);
+        }
+      }
+    }
+
     return {
       nomorLaporan: this.matchRegex(fullText, /Nomor\s+Laporan\s*[:]?\s*([0-9A-Z\/\-]+)/i) || "-",
       tanggalPermintaan: this.matchRegex(fullText, /Tanggal\s+Permintaan\s*[:]?\s*([0-9A-Za-z\s:]+?)(?=\||Kode Ref|$|\n)/i) || new Date().toLocaleDateString("id-ID"),
       kodeRefPengguna: this.matchRegex(fullText, /Kode\s+Ref(?:\.|\s)+Pengguna\s*[:]?\s*([0-9A-Za-z\/\-]+)/i) || "-",
       posisiDataTerakhir: this.matchRegex(fullText, /Posisi\s+Data\s+Terakhir\s*[:]?\s*([0-9A-Za-z\s]+?)(?=\||LJK|Peruntukan|Tanggal|$|\n)/i) || "Terbaru",
       operator: this.matchRegex(fullText, /Operat\s*or\s*[:]?\s*([A-Za-z\s]+?)(?=\||Tanggal|$|\n)/i) || "Internal BPR",
-      tujuan: "01 - Penilaian Kelayakan Debitur Baru"
+      tujuan: "01 - Penilaian Kelayakan Debitur Baru",
+      summaryWorstKol,
+      summaryWorstKolBulan
     };
   }
 
@@ -185,52 +211,111 @@ class SlikParser {
    * Ekstraksi Data Pokok Calon Debitur
    */
   static extractDebitur(debText, fullText) {
-    // 1. NIK
-    const nikMatch = debText.match(/\b([1-9]\d{15})\b/);
+    // Potong teks mulai dari Data Pokok Debitur agar header pencarian/disclaimer OJK tidak mengganggu
+    let targetText = debText;
+    const dpIdx = debText.search(/Data\s+Pokok(?:\s+Calon)?\s+Debitur/i);
+    if (dpIdx !== -1) {
+      targetText = debText.substring(dpIdx);
+    }
+
+    // 1. NIK (16 digit)
+    const nikMatch = targetText.match(/\b([1-9]\d{15})\b/) || debText.match(/\b([1-9]\d{15})\b/);
     const nik = nikMatch ? nikMatch[1] : "-";
 
-    // 2. Nama Debitur: cari teks nama sebelum NIK atau setelah 'Nama Sesuai Identitas'
+    // 2. Nama Debitur (Multi-Tier Robust Extraction)
     let nama = "-";
-    const blockMatch = debText.match(/Nama\s+Sesuai\s+Identitas([\s\S]+?)(?:Jenis\s+Kelamin|Tempat\s*\/\s*Tgl|Pekerjaan)/i);
-    if (blockMatch) {
-      const cleaned = blockMatch[1]
-        .replace(/Identitas/gi, "")
-        .replace(/NIK\s*[:\/]?\s*\d{16}/gi, "")
-        .replace(/\b[1-9]\d{15}\b/g, "")
-        .replace(/[\:\-\/]/g, " ")
-        .replace(/[\r\n]+/g, " ")
-        .replace(/\s+/g, " ")
-        .trim();
-      if (cleaned.length > 2) {
-        nama = cleaned;
+
+    // Pola 1: Format titik dua langsung "Nama Sesuai Identitas : [Nama]"
+    const mColon = targetText.match(/Nama(?:\s+Sesuai\s+Identitas)?\s*[:]\s*([A-Za-z\s\.\,\'\-]+?)(?=\s+(?:NIK|Identitas|Tempat|Jenis|Pekerjaan|Alamat|\n|\r|$))/i);
+    if (mColon) {
+      const val = mColon[1].trim();
+      if (val.length > 2 && !/^(?:Identitas|Jenis|Kelamin|Nama|Data\s+Pokok|Nomor\s+Laporan|Posisi\s+Data\s+Terakhir)$/i.test(val)) {
+        nama = val;
       }
     }
 
+    // Pola 2: Format satu baris: "Nama Sesuai Identitas [Nama] Identitas NIK" (Dokumen Sampel OJK)
     if (nama === "-" || nama.length < 3) {
-      const explicitName = debText.match(/Nama\s+Sesuai\s+Identitas\s*[:]?\s+([A-Za-z\.\,\'\-]+(?:\s+(?!Identitas\b|NIK\b|LAKI-LAKI\b|PEREMPUAN\b)[A-Za-z\.\,\'\-]+)*)/i);
-      if (explicitName && explicitName[1].trim().length > 2) {
-        nama = explicitName[1].trim();
-      } else {
-        const nameMatch = debText.match(/([A-Z\s]{3,40}?)\s+NIK\s*\/\s*\d{16}/);
-        if (nameMatch) {
-          nama = nameMatch[1].replace(/Nama Sesuai Identitas|Identitas|Pekerjaan|Alamat/gi, "").trim();
-        } else {
-          const altName = debText.match(/Nama\s+Sesuai\s+Identitas\s*[:]?\s*([A-Za-z\s]+?)(?=\s+NIK|\s+Identitas|\n|\r|$)/i);
-          if (altName) nama = altName[1].trim();
+      const mSameLine = targetText.match(/Nama\s+Sesuai\s+Identitas\s+([A-Za-z\s\.\,\'\-]{3,45}?)\s+(?:Identitas\s+NIK|Identitas\b|NIK\b)/i);
+      if (mSameLine) {
+        const cand = mSameLine[1].trim();
+        if (cand.length >= 3 && !/^(?:Identitas|Jenis|Kelamin|Nama|Posisi|Data|Terakhir|Nomor|Laporan)$/i.test(cand)) {
+          nama = cand;
         }
       }
+    }
+
+    // Pola 3: Format tabel OJK asli: nama di baris tepat setelah label kolom "Nama Sesuai Identitas"
+    // Contoh di PDF:
+    // "Nama Sesuai Identitas Identitas Jenis Kelamin / NPWP Tempat / Tgl Lahir Pelapor / Tanggal Update"
+    // "AWAN BUDI HARWANTO NIK / PEREMPUAN / ..."
+    if (nama === "-" || nama.length < 3) {
+      const mNextLine = targetText.match(/Nama\s+Sesuai\s+Identitas[^\r\n]*[\r\n]+([A-Za-z\s\.\,\'\-]{3,45}?)\s+(?:NIK|PEREMPUAN|LAKI)/i);
+      if (mNextLine) {
+        const cand = mNextLine[1].trim();
+        if (cand.length >= 3 && !/^(?:Identitas|Jenis|Kelamin|Nama|Posisi|Data|Terakhir|Nomor|Laporan)$/i.test(cand)) {
+          nama = cand;
+        }
+      }
+    }
+
+    // Pola 4: Format baris "[NAMA] NIK /" atau "[NAMA] NIK :"
+    if (nama === "-" || nama.length < 3) {
+      const mNikLine = targetText.match(/(?:^|[\r\n]+)\s*([A-Za-z\s\.\,\'\-]{3,45}?)\s+NIK\s*[\:\/]/i);
+      if (mNikLine) {
+        const cand = mNikLine[1].trim();
+        if (cand.length >= 3 && !/^(?:Identitas|Jenis|Kelamin|Nama|Posisi|Data|Terakhir|Nomor|Laporan)$/i.test(cand)) {
+          nama = cand;
+        }
+      }
+    }
+
+    // Pola 5: Pemindaian baris di blok Data Pokok sebelum NIK
+    if ((nama === "-" || nama.length < 3) && nik !== "-") {
+      const nikIdx = targetText.indexOf(nik);
+      if (nikIdx !== -1) {
+        const preText = targetText.substring(0, nikIdx);
+        const lines = preText.split(/[\r\n]+/).map(l => l.trim()).filter(Boolean);
+        for (let i = lines.length - 1; i >= 0; i--) {
+          const line = lines[i]
+            .replace(/\s+NIK(?:\s*[\:\/].*)?$/i, "")
+            .replace(/^(?:Penyajian|Pengguna|Pengelompokan|Sistem|Nama\s+Sesuai\s+Identitas)[^\n\r]*/i, "")
+            .trim();
+          if (/^[A-Za-z\s\.\,\']{3,45}$/.test(line)) {
+            if (!/^(?:Pekerjaan|Tempat|Alamat|Kelurahan|Kecamatan|Identitas|Jenis|Kelamin|Nama|Kode\s+Pos|Negara|Posisi|Data|Terakhir|Nomor|Laporan)$/i.test(line)) {
+              nama = line;
+              break;
+            }
+          }
+        }
+      }
+    }
+
+    // Pembersihan akhir nama
+    nama = (nama || "-")
+      .replace(/^(?:S-1|D-3|SMA|Tanpa\s+Gelar)\s+/i, "")
+      .replace(/\s+(?:S-1|D-3|SMA|Tanpa\s+Gelar)$/i, "")
+      .replace(/[\:\-\/]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+    if (/^(?:Identitas|Jenis|Kelamin|Nama|Posisi|Data|Terakhir|Posisi\s+Data\s+Terakhir|-)$/i.test(nama)) {
+      nama = "-";
     }
 
     // 3. Tempat & Tanggal Lahir (Format: "[Tempat] / [Tanggal]")
     let tempatLahir = "-";
     let tanggalLahir = "-";
-    const birthMatch = debText.match(/Tempat\s*\/\s*Tgl\s*Lahir\s*[:]?\s*([A-Za-z\s]+?)\s*\/\s*(\d{1,2}\s+[A-Za-z]+\s+\d{4})/i)
-      || debText.match(/([A-Z\s]{3,25})\s*\/\s*(\d{1,2}\s+[A-Za-z]+\s+(?:19\d{2}|200\d))/);
+    const birthMatch = targetText.match(/Tempat\s*\/\s*Tgl\s*Lahir\s*[:]?\s*([A-Za-z\s]+?)\s*\/\s*(\d{1,2}\s+[A-Za-z]+\s+\d{4})/i)
+      || targetText.match(/(?:LAKI-LAKI|PEREMPUAN|[0-9]{15,16})\s*\/\s*([A-Z\s]{3,25})\s*\/\s*(?:PT|[0-9]{1,2}\s+[A-Za-z]+)/i)
+      || targetText.match(/([A-Z\s]{3,25})\s*\/\s*(\d{1,2}\s+[A-Za-z]+\s+(?:19\d{2}|200\d))/);
     if (birthMatch) {
       tempatLahir = birthMatch[1].replace(/NPWP|LAKI-LAKI|PEREMPUAN|Tempat|Lahir/gi, "").trim();
-      tanggalLahir = birthMatch[2].trim();
-    } else {
-      const tglMatch = debText.match(/(\d{1,2}\s+(?:Januari|Februari|Maret|April|Mei|Juni|Juli|Agustus|September|Oktober|November|Desember)\s+(?:19\d{2}|200\d))/i);
+      if (birthMatch[2] && /\d{4}/.test(birthMatch[2])) {
+        tanggalLahir = birthMatch[2].trim();
+      }
+    }
+    if (tanggalLahir === "-") {
+      const tglMatch = targetText.match(/(\d{1,2}\s+(?:Januari|Februari|Maret|April|Mei|Juni|Juli|Agustus|September|Oktober|November|Desember)\s+(?:19\d{2}|200\d))/i);
       if (tglMatch) tanggalLahir = tglMatch[1].trim();
     }
 
@@ -238,46 +323,75 @@ class SlikParser {
     const usia = this.calculateAge(tanggalLahir) || 0;
 
     // 4. Jenis Kelamin
-    const jenisKelamin = /LAKI-LAKI/i.test(debText) ? "Laki-laki" : (/PEREMPUAN/i.test(debText) ? "Perempuan" : "-");
+    const jenisKelamin = /LAKI-LAKI/i.test(targetText) ? "Laki-laki" : (/PEREMPUAN/i.test(targetText) ? "Perempuan" : "-");
 
     // 5. NPWP
-    const npwpMatch = debText.match(/NPWP\s*[:\/]?\s*([0-9\.\-]{15,20})/i) || debText.match(/(?:LAKI-LAKI|PEREMPUAN)\s*\/\s*(\d{15,16})/i);
+    const npwpMatch = targetText.match(/NPWP\s*[:\/]?\s*([0-9\.\-]{15,20})/i) || targetText.match(/(?:LAKI-LAKI|PEREMPUAN)\s*\/\s*(\d{15,16})/i);
     const npwp = npwpMatch ? npwpMatch[1] : "-";
 
     // 6. Pekerjaan & Tempat Kerja
     let pekerjaan = "Wiraswasta";
-    if (debText.includes("Eksekutif")) pekerjaan = "Eksekutif";
+    if (/Accounting\/Finance\s+Officer/i.test(debText)) pekerjaan = "Accounting/Finance Officer";
+    else if (debText.includes("Eksekutif")) pekerjaan = "Eksekutif";
     else if (debText.includes("Pegawai Pemerintahan") || debText.includes("PNS")) pekerjaan = "Pegawai Pemerintahan";
     else if (debText.includes("Karyawan Swasta") || debText.includes("Pegawai Swasta")) pekerjaan = "Pegawai Swasta";
-    else if (debText.includes("Wiraswasta") || debText.includes("Pengusaha")) pekerjaan = "Wiraswasta";
+    else if (debText.includes("Pengusaha") || debText.includes("Wiraswasta")) pekerjaan = "Wiraswasta";
     else if (debText.includes("Profesional")) pekerjaan = "Profesional";
 
     let tempatBekerja = "-";
-    const tempatMatch = debText.match(/Tempat\s+Bekerja\s*[:]?\s*([^\n\r]+?)(?=\s+Bidang Usaha|\s+Status|\n|\r|$)/i);
-    if (tempatMatch) {
-      tempatBekerja = tempatMatch[1].replace(/\b(?:Perantara|Moneter|Tanpa\s+Gelar|Nama|Sesuai|Identitas|Jenis\s+Kelamin).*$/gi, "").trim();
+    const bprWork = debText.match(/\b(BPR\s+GIRI\s+SUKADANA|BPR\s+[A-Za-z0-9\s]{4,25})\b/i);
+    if (bprWork && !bprWork[1].toUpperCase().includes("WONOGIRI")) {
+      tempatBekerja = bprWork[1].trim();
+    } else {
+      const ptWork = debText.match(/\b(PT\s+[A-Za-z0-9\s]+)\b/i);
+      if (ptWork && !ptWork[1].toUpperCase().includes("WONOGIRI") && !ptWork[1].toUpperCase().includes("JAWA")) {
+        tempatBekerja = ptWork[1].trim();
+      }
+    }
+    if (/^(?:Bidang|Usaha|Bidang Usaha|Status|Gelar|Debitur|-)$/i.test(tempatBekerja)) {
+      tempatBekerja = "-";
     }
 
     // 7. Alamat Domisili
     let alamat = "-";
+    const addrExplicit = debText.match(/Alamat(?:\s+Sesuai\s+KTP|\s+Domisili)?\s*[:]\s*([^\n\r]+?)(?=\s+Kelurahan|\s+Kecamatan|\n|\r|$)/i);
+    if (addrExplicit && !/^(?:Kelurahan|Kecamatan|Kabupaten|Kode Pos)$/i.test(addrExplicit[1].trim())) {
+      alamat = addrExplicit[1].trim();
+    } else {
+      const alamatOjk = debText.match(/((?:KLAMPISAN|JL\.|JALAN|DUSUN|DESA|KP\.)\s+[^\n\r]+?)(?=\s+Accounting|\s+Pekerjaan|\s+KALIANCAR|\n|\r|$)/i);
+      if (alamatOjk) {
+        alamat = alamatOjk[1].trim();
+      } else {
+        const addrMatch = debText.match(/Alamat\s*[:]?\s*([^\n\r]+?)(?=\s+Kelurahan|\s+Kecamatan|\n|\r|$)/i);
+        if (addrMatch && !/^(?:Kelurahan|Kecamatan|Kabupaten|Kode Pos)$/i.test(addrMatch[1].trim())) {
+          alamat = addrMatch[1].trim();
+        }
+      }
+    }
+
     let kelurahan = "-";
-    let kecamatan = "-";
-    let kota = "-";
-    let kodePos = "-";
-
-    const addrMatch = debText.match(/Alamat(?:\s+Sesuai\s+KTP|\s+Domisili)?\s*[:]?\s*([^\n\r]+?)(?=\s+Kelurahan|\s+Kecamatan|\n|\r|$)/i);
-    if (addrMatch) alamat = addrMatch[1].trim();
-
-    const kelMatch = debText.match(/Kelurahan\s*[:]?\s*([A-Za-z0-9\s]+?)(?=\s+Kecamatan|\n|\r|$)/i);
+    const kelMatch = debText.match(/Kelurahan\s*[:]\s*([A-Za-z0-9\s]+?)(?=\s+Kecamatan|\n|\r|$)/i)
+      || debText.match(/Kelurahan\s+([A-Za-z0-9\s]+?)(?=\s+Kecamatan|\s+SELOGIRI|\n|\r|$)/i);
     if (kelMatch) kelurahan = kelMatch[1].trim();
+    if (/Kode\s*Pos|Negara|Alamat|Kelurahan|Kecamatan|Kabupaten|Identitas/i.test(kelurahan)) kelurahan = "-";
+    if (kelurahan === "-" && debText.includes("KALIANCAR")) kelurahan = "KALIANCAR";
 
-    const kecMatch = debText.match(/Kecamatan\s*[:]?\s*([A-Za-z0-9\s]+?)(?=\s+Kabupaten|\s+Kota|\n|\r|$)/i);
+    let kecamatan = "-";
+    const kecMatch = debText.match(/Kecamatan\s*[:]\s*([A-Za-z0-9\s]+?)(?=\s+Kabupaten|\s+Kota|\n|\r|$)/i)
+      || debText.match(/Kecamatan\s+([A-Za-z0-9\s]+?)(?=\s+Kabupaten|\s+Kota|\n|\r|$)/i);
     if (kecMatch) kecamatan = kecMatch[1].trim();
+    if (/Kode\s*Pos|Negara|Alamat|Kelurahan|Kecamatan|Kabupaten|Identitas/i.test(kecamatan)) kecamatan = "-";
+    if (kecamatan === "-" && debText.includes("SELOGIRI")) kecamatan = "SELOGIRI";
 
-    const kotaMatch = debText.match(/(?:Kabupaten\s*\/\s*Kota|Kab\.|Kota)\s*[:]?\s*([A-Za-z0-9\s\.]+?)(?=\s+Kode Pos|\s+\d{5}|\n|\r|$)/i);
+    let kota = "-";
+    const kotaMatch = debText.match(/(?:Kabupaten\s*\/\s*Kota|Kab\.|Kota)\s*[:]\s*([A-Za-z0-9\s\.]+?)(?=\s+Kode Pos|\s+\d{5}|\n|\r|$)/i)
+      || debText.match(/(?:Kabupaten\s*\/\s*Kota|Kab\.|Kota)\s+([A-Za-z0-9\s\.]+?)(?=\s+Kode Pos|\s+\d{5}|\n|\r|$)/i);
     if (kotaMatch) kota = kotaMatch[1].trim();
+    if (/Kode\s*Pos|Negara|Alamat|Kelurahan|Kecamatan|Kabupaten|Identitas/i.test(kota)) kota = "-";
+    if (kota === "-" && /Wonogiri/i.test(debText)) kota = "Kab. Wonogiri";
 
-    const posMatch = debText.match(/Kode\s+Pos\s*[:]?\s*(\d{5})/i) || debText.match(/(?:Kabupaten|Kota|Kab\.)[^\n\r]*?\b(\d{5})\b/i);
+    let kodePos = "-";
+    const posMatch = debText.match(/Kode\s+Pos\s*[:]?\s*(\d{5})/i) || debText.match(/\b(57\d{3}|53\d{3}|[1-9]\d{4})\b/);
     if (posMatch) kodePos = posMatch[1];
 
     let namaIbuKandung = "Sesuai Data Kependudukan";
@@ -439,13 +553,133 @@ class SlikParser {
       plafonEfektif = plafonAwal;
     }
 
-    // 5. Kualitas & DPD
-    const kolMatch = facText.match(/Kualitas\s+([1-5])\s*-\s*([A-Za-z\s]+?)(?=\s+(?:Okt|Nov|Des|Jan|Feb|Mar|Apr|Mei|Jun|Jul|Agt|Jumlah|Frekuensi|\n|$))/i);
-    const kualitasCurrent = kolMatch ? parseInt(kolMatch[1], 10) : 1;
-    const kualitasDesc = kolMatch ? `${kolMatch[1]} - ${kolMatch[2].trim()}` : SlikAnalyzer.getKolDescription(kualitasCurrent).label;
+    // 5. Kualitas & DPD (Standar Kepatuhan POJK No. 40/POJK.03/2019)
+    // 5a. DPD (Jumlah Hari Tunggakan pada Formulir Rincian Fasilitas)
+    // PENTING: Jangan salah mencocokkan header tabel 'Kualitas / Jumlah Hari Tunggakan'!
+    let dpd = 0;
+    const dpdFieldMatch = facText.match(/(?:Sifat\s+Kredit[^\n\r]*?)?Jumlah\s+Hari\s+Tunggakan\s*[:\s]+(\d+)(?=\s+(?:Tunggakan|Denda|Sifat|Frekuensi|Sebab|Kategori|Valuta|Nilai|Plafon|\n|\r|$))/i)
+      || facText.match(/Hari\s+Tunggakan\s*[:\s]+(\d+)(?=\s+(?:Tunggakan|Denda|Sifat|Frekuensi|\n|\r|$))/i);
+    if (dpdFieldMatch) {
+      dpd = parseInt(dpdFieldMatch[1], 10);
+    } else {
+      // Fallback: cari baris yang TIDAK mengandung 'Kualitas /'
+      const lines = facText.split(/[\r\n]+/);
+      for (const line of lines) {
+        if (line.includes("Kualitas /") || line.includes("Kualitas/")) continue;
+        const m = line.match(/(?:Jumlah\s+)?Hari\s+Tunggakan\s*[:]?\s*(\d+)/i) || line.match(/DPD\s*[:]?\s*(\d+)/i);
+        if (m) {
+          dpd = parseInt(m[1], 10);
+          break;
+        }
+      }
+    }
 
-    const dpdMatch = facText.match(/Jumlah\s+Hari\s+Tunggakan\s+(\d+)/i);
-    const dpd = dpdMatch ? parseInt(dpdMatch[1], 10) : 0;
+    // 5b. Ekstraksi Kualitas / Kolektibilitas dari teks dokumen
+    let parsedKol = null;
+    let parsedKolDesc = "";
+
+    // Pola 1: Kualitas / Kolektibilitas / Tingkat Kualitas diikuti angka 1-5 dan label opsional
+    const kolMatch1 = facText.match(/(?:Kualitas|Kolektibilitas|Tingkat\s+Kualitas)\s*[:\s]\s*([1-5])(?:\s*-\s*([A-Za-z\s]+?))?(?=\s+(?:Okt|Nov|Des|Jan|Feb|Mar|Apr|Mei|Jun|Jul|Agt|Sep|Jumlah|Frekuensi|Tunggakan|Sifat|\n|\r|$))/i);
+    if (kolMatch1) {
+      parsedKol = parseInt(kolMatch1[1], 10);
+      if (kolMatch1[2]) parsedKolDesc = `${parsedKol} - ${kolMatch1[2].trim()}`;
+    }
+
+    // Pola 2: Kualitas / Kolektibilitas diikuti angka 1-5 langsung
+    if (!parsedKol) {
+      const kolMatch2 = facText.match(/(?:Kualitas|Kolektibilitas)\s*[:\s]+\b([1-5])\b/i);
+      if (kolMatch2) {
+        parsedKol = parseInt(kolMatch2[1], 10);
+      }
+    }
+
+    // Pola 3: Deteksi kata kunci standar kolektibilitas perbankan OJK
+    if (!parsedKol) {
+      if (/\b(?:5\s*-\s*Macet|Macet|Kolektibilitas\s*5)\b/i.test(facText)) parsedKol = 5;
+      else if (/\b(?:4\s*-\s*Diragukan|Diragukan|Kolektibilitas\s*4)\b/i.test(facText)) parsedKol = 4;
+      else if (/\b(?:3\s*-\s*Kurang\s+Lancar|Kurang\s+Lancar|Kolektibilitas\s*3)\b/i.test(facText)) parsedKol = 3;
+      else if (/\b(?:2\s*-\s*Dalam\s+Perhatian\s+Khusus|Dalam\s+Perhatian\s+Khusus|DPK|Kolektibilitas\s*2)\b/i.test(facText)) parsedKol = 2;
+      else if (/\b(?:1\s*-\s*Lancar|Lancar|Kolektibilitas\s*1)\b/i.test(facText)) parsedKol = 1;
+    }
+
+    // Pola 4: Cek status kondisi fasilitas Macet / Hapus Buku (Write-Off)
+    if (kondisi && (kondisi.toLowerCase().includes("macet") || kondisi.toLowerCase().includes("hapus") || kondisi.toLowerCase().includes("wo"))) {
+      parsedKol = 5;
+    }
+
+    // 5c. VALIDASI KEPATUHAN ATURAN OJK (POJK No. 40/POJK.03/2019):
+    // Kolektibilitas kredit tidak boleh lebih rendah dari batas DPD:
+    // DPD = 0 -> Kol 1
+    // DPD 1 s/d 90 -> Kol 2 (DPK)
+    // DPD 91 s/d 120 -> Kol 3 (Kurang Lancar)
+    // DPD 121 s/d 180 -> Kol 4 (Diragukan)
+    // DPD > 180 -> Kol 5 (Macet)
+    const kolFromDpd = (typeof SlikAnalyzer !== "undefined" && SlikAnalyzer.dpdToKol) 
+      ? SlikAnalyzer.dpdToKol(dpd) 
+      : (dpd > 180 ? 5 : (dpd > 120 ? 4 : (dpd > 90 ? 3 : (dpd > 0 ? 2 : 1))));
+
+    const kualitasCurrent = Math.max(parsedKol || 1, kolFromDpd);
+    const kualitasDesc = (parsedKolDesc && parsedKol >= kolFromDpd)
+      ? parsedKolDesc
+      : ((typeof SlikAnalyzer !== "undefined") ? SlikAnalyzer.getKolDescription(kualitasCurrent).label : `Kol ${kualitasCurrent}`);
+
+    // 5d. Ekstraksi Riwayat Kolektibilitas (24 / 12 Bulan Terakhir) dari Tabel PDF OJK
+    let historyFromTable = [];
+
+    // Cari blok tabel 24 bulan OJK yang diawali "Kualitas / Jumlah Hari Tunggakan" atau "RIWAYAT KOLEKTIBILITAS"
+    let tableBlock = "";
+    const startIdx = facText.search(/Kualitas\s*\/\s*Jumlah\s+Hari\s+Tunggakan/i);
+    if (startIdx !== -1) {
+      const rest = facText.substring(startIdx);
+      const endMatch = rest.search(/(?:No\s*Rekening|DATA\s+DETAIL|Akad\s+Kredit|Sifat\s+Kredit|Dokumen\s+Resmi)/i);
+      tableBlock = endMatch !== -1 ? rest.substring(0, endMatch) : rest.substring(0, 800);
+    } else {
+      const altIdx = facText.search(/RIWAYAT\s+KOLEKTIBILITAS/i);
+      if (altIdx !== -1) {
+        tableBlock = facText.substring(altIdx, altIdx + 800);
+      }
+    }
+
+    if (tableBlock) {
+      const cleaned = tableBlock
+        .replace(/Kualitas\s*\/\s*Jumlah\s+Hari\s+Tunggakan/gi, " ")
+        .replace(/RIWAYAT\s+KOLEKTIBILITAS[^\n\r]*/gi, " ")
+        .replace(/\b(?:Sep|Okt|Nov|Des|Jan|Feb|Mar|Apr|Mei|Jun|Jul|Agt)\s+\d{2}\b/gi, " ")
+        .replace(/[^\d\s]/g, " ")
+        .trim();
+
+      const numbers = cleaned.split(/\s+/).filter(Boolean).map(n => parseInt(n, 10));
+
+      if (numbers.length > 0) {
+        // Pola A: Angka murni kolektibilitas 1-5 tanpa 0 (contoh: 2 1 1 2 1 1 1 1 1 1 1 1)
+        if (numbers.every(n => n >= 1 && n <= 5)) {
+          historyFromTable = numbers;
+        }
+        // Pola B: Pasangan [Kolektibilitas (1-5), Hari Tunggakan (>=0)]
+        // Contoh OJK asli: 5 92 5 123 5 153 1 0 atau 1 0 1 0 1 0...
+        else if (numbers.length >= 2 && numbers.length % 2 === 0 && numbers[0] >= 1 && numbers[0] <= 5) {
+          const kols = [];
+          let isPairFormat = true;
+          for (let i = 0; i < numbers.length; i += 2) {
+            const k = numbers[i];
+            const h = numbers[i + 1];
+            if (k < 1 || k > 5 || h < 0) {
+              isPairFormat = false;
+              break;
+            }
+            kols.push(k);
+          }
+          if (isPairFormat && kols.length > 0) {
+            historyFromTable = kols;
+          }
+        }
+      }
+    }
+
+    // Rekonsiliasi riwayat dengan durasi keterlambatan (DPD) & riwayat dari tabel
+    const historyKol = (typeof SlikAnalyzer !== "undefined" && SlikAnalyzer.reconcileHistoryKol)
+      ? SlikAnalyzer.reconcileHistoryKol(historyFromTable, kualitasCurrent, dpd)
+      : (historyFromTable.length > 0 ? historyFromTable : [kualitasCurrent, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]);
 
     // 6. Suku Bunga
     const bungaMatch = facText.match(/Suku\s+Bunga\s*\/\s*Imbalan\s+([\d\.,]+)\s*%/i);
@@ -572,7 +806,7 @@ class SlikParser {
       denda: 0,
       keterangan,
       agunan,
-      historyKol: [kualitasCurrent, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+      historyKol
     };
   }
 

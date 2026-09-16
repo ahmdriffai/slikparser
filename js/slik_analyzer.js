@@ -13,10 +13,33 @@ class SlikAnalyzer {
     }
 
     const fasilitas = data.fasilitas;
+
+    // Normalisasi & Validasi Kepatuhan Standar OJK (POJK No. 40/POJK.03/2019)
+    // Kolektibilitas wajib selaras dengan Jumlah Hari Tunggakan (DPD)
+    fasilitas.forEach(f => {
+      const dpd = Number(f.dpd) || 0;
+      const kolFromDpd = this.dpdToKol(dpd);
+      let kol = Number(f.kualitasCurrent) || 1;
+
+      // Standar POJK: Kualitas tidak boleh lebih rendah dari batas DPD
+      if (kolFromDpd > kol) {
+        kol = kolFromDpd;
+      }
+      if (f.kondisi && (f.kondisi.toLowerCase().includes("macet") || f.kondisi.toLowerCase().includes("hapus") || f.kondisi.toLowerCase().includes("wo"))) {
+        kol = 5;
+      }
+
+      f.kualitasCurrent = kol;
+      f.kualitasDesc = this.getKolDescription(kol).label;
+
+      // Pastikan history 12 bulan tidak palsu / selaras dengan DPD
+      f.historyKol = this.reconcileHistoryKol(f.historyKol, kol, dpd);
+    });
+
     const fasilitasAktif = fasilitas.filter(f => Number(f.bakiDebet) > 0 && !(f.statusKredit || "").toLowerCase().includes("lunas"));
     const fasilitasLunas = fasilitas.filter(f => Number(f.bakiDebet) === 0 || (f.statusKredit || "").toLowerCase().includes("lunas"));
 
-    // 1. Perhitungan Agregat Finansial
+    // 1. Perhitungan Agregat Finansial & Indikator Risiko Master
     let totalPlafon = 0;
     let totalBakiDebet = 0;
     let totalAngsuran = 0;
@@ -24,7 +47,8 @@ class SlikAnalyzer {
     let totalTunggakanBunga = 0;
     let maxDpd = 0;
     let worstKolCurrent = 1;
-    let worstKolHistorical = 1;
+    // Inisialisasi Kolektibilitas Terburuk Historis dari Ringkasan Metadata SLIK OJK Resmi
+    let worstKolHistorical = Math.max(Number(data.metadata?.summaryWorstKol) || 1, 1);
 
     fasilitasAktif.forEach(f => {
       totalPlafon += (Number(f.plafonEfektif) || Number(f.plafonAwal) || 0);
@@ -34,6 +58,7 @@ class SlikAnalyzer {
       totalTunggakanBunga += (Number(f.tunggakanBunga) || 0);
       if (Number(f.dpd) > maxDpd) maxDpd = Number(f.dpd);
       if (Number(f.kualitasCurrent) > worstKolCurrent) worstKolCurrent = Number(f.kualitasCurrent);
+      if (Number(f.kualitasCurrent) > worstKolHistorical) worstKolHistorical = Number(f.kualitasCurrent);
 
       if (Array.isArray(f.historyKol)) {
         f.historyKol.forEach(k => {
@@ -44,6 +69,7 @@ class SlikAnalyzer {
 
     // Periksa juga fasilitas lunas apakah pernah macet di masa lalu
     fasilitasLunas.forEach(f => {
+      if (Number(f.kualitasCurrent) > worstKolHistorical) worstKolHistorical = Number(f.kualitasCurrent);
       if (Array.isArray(f.historyKol)) {
         f.historyKol.forEach(k => {
           if (Number(k) > worstKolHistorical) worstKolHistorical = Number(k);
@@ -109,10 +135,11 @@ class SlikAnalyzer {
         text.includes("FINTECH") || text.includes("COMMERCE") || text.includes("AKULAKU") || 
         text.includes("KREDIVO") || text.includes("EASYCASH") || text.includes("ADAKAMI") || 
         text.includes("INDODANA") || text.includes("SHOPEE") || text.includes("SHPEE") || 
-        text.includes("GOJEK") || text.includes("GOTO") || text.includes("P2P")) {
+        text.includes("GOJEK") || text.includes("GOTO") || text.includes("P2P") ||
+        text.includes("LPBBTI") || text.includes("PINJOL") || text.includes("PENDANAAN")) {
       return "fintech";
     }
-    if (text.includes("BPR") || text.includes("BPRS") || text.includes("PERKREDITAN RAKYAT")) {
+    if (text.includes("BPR") || text.includes("BPRS") || text.includes("PERKREDITAN RAKYAT") || text.includes("PEREKONOMIAN RAKYAT")) {
       return "bpr";
     }
     if (text.includes("FINANCE") || text.includes("LEASING") || text.includes("ADIRA") || 
@@ -128,6 +155,43 @@ class SlikAnalyzer {
       return "bankUmum";
     }
     return "lainnya";
+  }
+
+  /**
+   * Konversi Jumlah Hari Tunggakan (DPD) ke Standar Kolektibilitas OJK
+   * Berdasarkan POJK No. 40/POJK.03/2019 & Regulasi SLIK OJK:
+   * 0 hari: Kol 1 (Lancar)
+   * 1 - 90 hari: Kol 2 (Dalam Perhatian Khusus / DPK)
+   * 91 - 120 hari: Kol 3 (Kurang Lancar)
+   * 121 - 180 hari: Kol 4 (Diragukan)
+   * > 180 hari: Kol 5 (Macet)
+   */
+  static dpdToKol(dpd) {
+    const d = Number(dpd) || 0;
+    if (d <= 0) return 1;
+    if (d <= 90) return 2;
+    if (d <= 120) return 3;
+    if (d <= 180) return 4;
+    return 5;
+  }
+
+  /**
+   * Rekonsiliasi riwayat bulanan (12 bulan terakhir) dengan durasi hari tunggakan (DPD)
+   * Memastikan debitur yang menunggak >180 hari tidak menampilkan riwayat palsu Kol 1.
+   */
+  static reconcileHistoryKol(existingHistory, currentKol, dpd) {
+    const history = [];
+    const numDpd = Number(dpd) || 0;
+    const cur = Number(currentKol) || 1;
+    for (let i = 0; i < 12; i++) {
+      const estDpd = Math.max(0, numDpd - (i * 30));
+      const kolEst = this.dpdToKol(estDpd);
+      const hasExisting = Array.isArray(existingHistory) && existingHistory.length > i;
+      const histVal = hasExisting ? (Number(existingHistory[i]) || 1) : (i === 0 ? cur : 1);
+      const baseVal = (i === 0) ? Math.max(cur, histVal) : histVal;
+      history.push(Math.max(baseVal, kolEst));
+    }
+    return history;
   }
 
   /**
@@ -155,17 +219,25 @@ class SlikAnalyzer {
    * Evaluasi Awal untuk Komite Kredit BPR
    */
   static evaluateEligibility(currentKol, histKol, maxDpd, fintechCount) {
-    if (currentKol >= 3 || histKol >= 4) {
+    if (currentKol >= 3 || histKol >= 4 || maxDpd > 90) {
+      const isCurrentBad = currentKol >= 3 || maxDpd > 90;
+      const kolLabel = isCurrentBad 
+        ? (currentKol >= 5 || maxDpd > 180 ? "Kolektibilitas 5 (Macet)" : `Kolektibilitas ${currentKol}`)
+        : (histKol >= 5 ? "Kolektibilitas 5 (Macet)" : `Kolektibilitas ${histKol}`);
+      const timeframeNote = isCurrentBad 
+        ? `berjalan dengan DPD ${maxDpd} hari` 
+        : `dalam catatan riwayat SLIK OJK resmi`;
       return {
         status: "DITOLAK / HIGH RISK",
         badge: "bg-red-500 text-white",
         icon: "alert-octagon",
-        alasan: `Debitur memiliki riwayat Kolektibilitas ${currentKol} (Macet/Kurang Lancar) dengan DPD ${maxDpd} hari. Standar BPR mensyaratkan pelunasan penuh sebelum pengajuan baru.`
+        alasan: `Debitur memiliki catatan riwayat ${kolLabel} ${timeframeNote}. Standar BPR mensyaratkan klarifikasi pelunasan penuh dan persetujuan khusus komite kredit.`
       };
     }
-    if (currentKol === 2 || histKol === 3 || fintechCount >= 3) {
+    if (currentKol === 2 || histKol === 3 || fintechCount >= 3 || maxDpd > 0) {
       const issues = [];
       if (currentKol === 2) issues.push("sedang Kolektibilitas 2 (DPK)");
+      if (histKol === 3) issues.push("pernah Kolektibilitas 3 (Kurang Lancar)");
       if (fintechCount >= 3) issues.push(`memiliki ${fintechCount} fasilitas pinjol/paylater aktif`);
       if (maxDpd > 0) issues.push(`tunggakan tertinggi ${maxDpd} hari`);
       return {
@@ -179,7 +251,7 @@ class SlikAnalyzer {
       status: "LAYAK DIPROSES (PASS)",
       badge: "bg-emerald-600 text-white",
       icon: "check-circle",
-      alasan: "Riwayat pembayaran bersih (Kolektibilitas 1 Lancar). Tidak ditemukan catatan tunggakan signifikan di lembaga keuangan lain."
+      alasan: "Riwayat pembayaran bersih (Kolektibilitas 1 Lancar). Tidak ditemukan catatan tunggakan di lembaga keuangan lain."
     };
   }
 

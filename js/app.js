@@ -330,16 +330,25 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("val-total-angsuran").textContent = `~${SlikAnalyzer.formatRupiah(ringkasan.totalAngsuran)} / bln`;
     document.getElementById("val-total-fasilitas").textContent = `${ringkasan.totalFasilitasAktif} Aktif (${ringkasan.totalFasilitasSemua} Total Fasilitas)`;
 
-    // Kolektibilitas Terburuk Badge
+    // Kolektibilitas Terburuk Badge (Diambil dari Dokumen Resmi SLIK OJK / Riwayat Keseluruhan)
     const kolElem = document.getElementById("badge-kol-terburuk");
-    kolElem.textContent = ringkasan.worstKolDesc.label;
-    kolElem.className = `px-3 py-1.5 rounded-lg font-bold text-sm inline-flex items-center gap-1.5 shadow-sm ${ringkasan.worstKolDesc.badgeClass}`;
+    const worstOverall = Math.max(
+      ringkasan.worstKolCurrent, 
+      ringkasan.worstKolHistorical,
+      Number(metadata.summaryWorstKol) || 1
+    );
+    const worstOverallDesc = SlikAnalyzer.getKolDescription(worstOverall);
+
+    const bulanNote = metadata.summaryWorstKolBulan ? ` (${metadata.summaryWorstKolBulan})` : "";
+    kolElem.textContent = `${worstOverallDesc.label}${bulanNote}`;
+    kolElem.className = `px-3 py-1.5 rounded-lg font-bold text-xs inline-flex items-center gap-1.5 shadow-sm ${worstOverallDesc.badgeClass}`;
+    kolElem.title = `Kolektibilitas Berjalan: Kol ${ringkasan.worstKolCurrent} | Historis Terburuk: Kol ${worstOverall}`;
 
     // Rekomendasi Box
     const rekBox = document.getElementById("rekomendasi-box");
     rekBox.className = `p-4 rounded-xl border flex items-start gap-3 ${
-      ringkasan.worstKolCurrent >= 3 ? "bg-red-50 border-red-200 text-red-900" :
-      ringkasan.worstKolCurrent === 2 ? "bg-amber-50 border-amber-200 text-amber-900" :
+      worstOverall >= 3 ? "bg-red-50 border-red-200 text-red-900" :
+      worstOverall === 2 ? "bg-amber-50 border-amber-200 text-amber-900" :
       "bg-emerald-50 border-emerald-200 text-emerald-900"
     }`;
     document.getElementById("rekomendasi-status").textContent = ringkasan.rekomendasi.status;
@@ -403,7 +412,7 @@ document.addEventListener("DOMContentLoaded", () => {
     } else if (activeFilter === "fintech") {
       items = allItems.filter(f => (f.jenisLjk || "").includes("Fintech") || (f.jenisLjk || "").includes("Paylater"));
     } else if (activeFilter === "warning") {
-      items = allItems.filter(f => f.kualitasCurrent > 1 || f.dpd > 0);
+      items = allItems.filter(f => f.kualitasCurrent > 1 || f.dpd > 0 || (Array.isArray(f.historyKol) && f.historyKol.some(k => k >= 2)));
     } else {
       // Default: 'all' -> Fasilitas Aktif
       items = [...(analyzedData.fasilitasAktif || [])];
@@ -487,6 +496,13 @@ document.addEventListener("DOMContentLoaded", () => {
               ${f.dpd > 0 
                 ? `<span class="inline-flex items-center gap-1 text-[11px] font-bold text-red-600 bg-red-50 border border-red-200 px-2 py-0.5 rounded whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-red-500"></span>${f.dpd} Hari</span>` 
                 : `<span class="text-[11px] text-emerald-600 font-semibold whitespace-nowrap">0 Hari</span>`}
+              ${(() => {
+                const maxHistKol = Array.isArray(f.historyKol) ? Math.max(...f.historyKol, 1) : 1;
+                if (maxHistKol > f.kualitasCurrent) {
+                  return `<span class="text-[10px] font-extrabold ${maxHistKol >= 4 ? 'text-red-700 bg-red-50 border border-red-200' : maxHistKol === 3 ? 'text-rose-700 bg-rose-50 border border-rose-200' : 'text-amber-700 bg-amber-50 border border-amber-200'} px-1.5 py-0.5 rounded inline-block mt-0.5 whitespace-nowrap" title="Pernah mencapai Kol ${maxHistKol} dalam riwayat 12 bulan terakhir">⚠️ Pernah Kol ${maxHistKol}</span>`;
+                }
+                return '';
+              })()}
             </div>
           </td>
           <td class="py-3 px-2 text-center kol-history-cell">
