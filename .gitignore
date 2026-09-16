@@ -1,0 +1,15 @@
+﻿# OS generated files
+Thumbs.db
+[Dd]esktop.ini
+.DS_Store
+
+# Editor & IDE
+.vscode/
+.idea/
+
+# Temporary & Local
+*.log
+*.tmp
+*.bak
+.kilo/
+node_modules/

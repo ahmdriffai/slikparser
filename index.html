@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#142532">
+  <meta name="description" content="Analisis dokumen iDeb SLIK untuk BPR. Ringkasan kredit, simulasi DSR, serta laporan dalam satu ruang kerja.">
+  <title>Dashboard — SLIK Analyzer</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/utilities.css">
+  <link rel="stylesheet" href="css/custom.css">
+  <link rel="stylesheet" href="css/premium.css">
+</head>
+<body class="app-page dashboard-page">
+<a class="skip-link" href="#main-content">Lewati ke konten</a><svg xmlns="http://www.w3.org/2000/svg" class="icon-sprite" aria-hidden="true"><defs><symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M12 5.5C9 3.5 5 3.5 2.5 4.5v15c3-1 6.5-1 9.5 1 3-2 6.5-2 9.5-1v-15c-2.5-1-6.5-1-9.5 1Zm0 0v15"/><path d="M6 8h3m-3 4h3m6-4h3m-3 4h3"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol><symbol id="i-arrowUp" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol><symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></symbol><symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8m-8 4h5"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 3v17h17M8 15l4-5 4 3 5-7"/></symbol><symbol id="i-calculator" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 11h1m3 0h1m3 0h.01M8 15h1m3 0h1m3 0h.01M8 19h1m3 0h1m3 0h.01"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol><symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6Zm11-2h1"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 1 8M3 4v6h6"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="m9 5 11 7-11 7Z"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol><symbol id="i-bank" viewBox="0 0 24 24"><path d="m2 8 10-5 10 5ZM4 21h16M5 11v6m5-6v6m4-6v6m5-6v6M3 18h18"/></symbol><symbol id="i-wallet" viewBox="0 0 24 24"><path d="M20 8V5H5a3 3 0 0 0 0 6h16v9H5a3 3 0 0 1-3-3V8m14 6h5v3h-5Z"/></symbol><symbol id="i-card" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 10h20M6 15h4"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18m-13 5h3"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></symbol><symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18m-5 0h10M4 7h16M5 7l-3 7h6L5 7Zm14 0-3 7h6l-3-7Z"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol><symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5ZM20 2v4m-2-2h4"/></symbol><symbol id="i-car" viewBox="0 0 24 24"><path d="m5 6-3 7v5h20v-5l-3-7ZM2 13h20M6 18v3m12-3v3M6 15h1m10 0h1"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 5h4m-3 14h2"/></symbol><symbol id="i-edit" viewBox="0 0 24 24"><path d="m16 3 5 5-12 12-6 1 1-6ZM14 5l5 5"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/></symbol></defs></svg><aside class="sidebar no-print" aria-label="Navigasi utama">
+  <a class="brand" href="index.html" aria-label="SLIK Analyzer beranda"><span class="brand-mark"><svg class="icon " aria-hidden="true"><use href="#i-chart"></use></svg></span><span class="brand-word">slik<span>.</span><small>ANALYZER</small></span></a>
+  <div class="workspace-label">BPR EDITION <span>WORKSPACE</span></div>
+  <div class="nav-label">RUANG KERJA</div>
+  <nav class="main-nav">
+    <a href="index.html" class="nav-item active" aria-current="page"><svg class="icon " aria-hidden="true"><use href="#i-grid"></use></svg><span>Dashboard</span><svg class="icon nav-chevron" aria-hidden="true"><use href="#i-chevron"></use></svg></a>
+    <a href="kamus.html" class="nav-item " ><svg class="icon " aria-hidden="true"><use href="#i-book"></use></svg><span>Kamus SLIK</span><svg class="icon nav-chevron" aria-hidden="true"><use href="#i-chevron"></use></svg></a>
+  </nav>
+  <div class="sidebar-guides"><div class="nav-label">PANDUAN ANALISIS</div>
+    <a href="kamus.html#metode-angsuran">Metode perhitungan <svg class="icon " aria-hidden="true"><use href="#i-arrowUp"></use></svg></a>
+    <a href="kamus.html#dpd-dan-kol">Kolektibilitas kredit <svg class="icon " aria-hidden="true"><use href="#i-arrowUp"></use></svg></a>
+    <a href="kamus.html#dsr-dan-takeover">Memahami DSR <svg class="icon " aria-hidden="true"><use href="#i-arrowUp"></use></svg></a>
+  </div>
+  <div class="sidebar-bottom"><div class="local-card"><svg class="icon " aria-hidden="true"><use href="#i-shield"></use></svg><strong>Dokumen tetap di perangkat Anda.</strong><p>Analisis PDF langsung, tanpa unggah ke server.</p><span><i></i> Pemrosesan lokal</span></div>
+    <div class="workspace-profile"><span class="workspace-avatar">BPR</span><div><strong>Ruang kerja BPR</strong><small>Analisis kredit profesional</small></div></div>
+  </div>
+</aside><div class="app-shell"><header class="topbar no-print" id="navbar-header"><div class="breadcrumbs"><svg class="icon " aria-hidden="true"><use href="#i-grid"></use></svg><span>Ruang kerja</span><span class="breadcrumb-divider">/</span><strong>Dashboard</strong></div><div class="topbar-meta"><span class="local-status"><i></i> Lokal di perangkat</span><span class="topbar-date"><svg class="icon " aria-hidden="true"><use href="#i-calendar"></use></svg><time id="workspace-date"></time></span></div></header><main id="main-content" class="workspace-main"><section id="welcome-hero">
+ <div class="page-heading"><div><div class="eyebrow">RUANG KERJA ANDA</div><h1>Dashboard analisis</h1></div><a href="kamus.html" class="text-link">Panduan penggunaan <svg class="icon " aria-hidden="true"><use href="#i-arrowUp"></use></svg></a></div>
+ <div class="dashboard-hero"><div class="hero-copy"><div class="hero-tag"><span></span> PERSPEKTIF BARU ANALISIS KREDIT</div><h2>Dari dokumen rumit,<br>jadi <em>insight yang jelas.</em></h2><p>Pahami profil dan kewajiban debitur. Temukan gambaran kredit yang utuh, tanpa membaca setiap halaman secara manual.</p><a href="#upload-panel" class="btn btn-dark">Mulai analisis <svg class="icon " aria-hidden="true"><use href="#i-arrow"></use></svg></a><span class="hero-caption">Satu dokumen. Banyak pemahaman.</span></div><div class="hero-visual" aria-hidden="true"><div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div><div class="report-preview"><div class="preview-header"><span class="preview-logo"><svg class="icon " aria-hidden="true"><use href="#i-chart"></use></svg></span><span>RINGKASAN KREDIT<small>Gambaran dalam satu pandangan</small></span><span class="preview-dots">•••</span></div><div class="preview-metric"><span>Total baki debet</span><strong>Rp <i>•••.•••.•••</i></strong></div><div class="preview-chart"><span style="--bar:38%"></span><span style="--bar:60%"></span><span style="--bar:47%"></span><span style="--bar:78%"></span><span style="--bar:65%"></span><span style="--bar:92%"></span><span style="--bar:76%"></span><span style="--bar:55%"></span><span style="--bar:42%"></span></div><div class="preview-bottom"><span><i></i> Fasilitas kredit</span><span>Ringkasan terstruktur</span></div></div><div class="floating-note"><svg class="icon " aria-hidden="true"><use href="#i-check"></use></svg><div>Lebih mudah dipahami<small>Fokus pada hal yang berarti.</small></div></div><span class="illustration-label">ILUSTRASI ANALISIS</span></div></div>
+ <div class="workflow-strip"><div><span>01</span><strong>Unggah dokumen</strong><small>PDF iDeb SLIK Anda</small></div><svg class="icon " aria-hidden="true"><use href="#i-chevron"></use></svg><div><span>02</span><strong>Temukan ringkasannya</strong><small>Profil & fasilitas kredit</small></div><svg class="icon " aria-hidden="true"><use href="#i-chevron"></use></svg><div><span>03</span><strong>Lanjutkan analisis</strong><small>Simulasi, export & cetak</small></div></div>
+  <div class="upload-grid"><section class="upload-panel" id="upload-panel"><div class="panel-heading"><div class="panel-title"><svg class="icon " aria-hidden="true"><use href="#i-file"></use></svg><h2>Mulai dari dokumen Anda</h2></div><span class="file-tag">PDF iDeb</span></div><input type="file" id="file-input" class="hidden" accept=".pdf" aria-label="Pilih dokumen PDF SLIK"><div id="dropzone-area" class="dropzone" role="button" tabindex="0" aria-label="Pilih atau seret dokumen PDF SLIK"><div class="upload-symbol"><svg class="icon " aria-hidden="true"><use href="#i-upload"></use></svg></div><h3>Tarik & lepas dokumen di sini</h3><p>atau pilih file PDF dari perangkat Anda</p><span class="btn btn-primary"><svg class="icon " aria-hidden="true"><use href="#i-file"></use></svg> Pilih dokumen PDF</span></div><div class="upload-note"><svg class="icon " aria-hidden="true"><use href="#i-lock"></use></svg><span>Dokumen diproses lokal di browser. Butuh file uji coba? <a href="sample/CONTOH_DOKUMEN_SLIK_OJK_RESMI.pdf" download="CONTOH_DOKUMEN_SLIK_OJK_RESMI.pdf" style="color: #2563eb; font-weight: 700; text-decoration: underline;">Unduh Sampel PDF SLIK</a></span></div></section>
+  <aside class="demo-panel"><span class="demo-icon"><svg class="icon " aria-hidden="true"><use href="#i-spark"></use></svg></span><span class="eyebrow">KENALI FITURNYA</span><h2>Eksplorasi dulu.<br> Analisis kemudian.</h2><p>Belum menyiapkan dokumen? Jelajahi dashboard dengan data simulasi yang sudah tersedia.</p><button type="button" id="btn-sample-data" class="btn btn-demo"><svg class="icon " aria-hidden="true"><use href="#i-play"></use></svg> Coba data simulasi <svg class="icon " aria-hidden="true"><use href="#i-arrow"></use></svg></button><a href="sample/CONTOH_DOKUMEN_SLIK_OJK_RESMI.pdf" download="CONTOH_DOKUMEN_SLIK_OJK_RESMI.pdf" class="btn btn-quiet" style="margin-top: 8px; width: 100%; justify-content: center; gap: 8px; font-weight: 700; border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.14); color: #fff;" title="Unduh file PDF resmi sampel SLIK OJK untuk simulasi upload"><svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg> Unduh File PDF Sampel OJK</a><span class="demo-caption">Tanpa dokumen &middot; Langsung mencoba</span><a href="kamus.html#ikhtisar-slik" class="demo-guide">Baru mengenal SLIK? <svg class="icon " aria-hidden="true"><use href="#i-arrowUp"></use></svg></a></aside></div>
+ <div class="feature-row"><div><svg class="icon " aria-hidden="true"><use href="#i-chart"></use></svg><span><strong>Gambaran kredit lengkap</strong><small>Baki debet, fasilitas, dan kolektibilitas.</small></span></div><div><svg class="icon " aria-hidden="true"><use href="#i-calculator"></use></svg><span><strong>Simulasi lebih terarah</strong><small>Hitung DSR dan rencana take-over.</small></span></div><div><svg class="icon " aria-hidden="true"><use href="#i-download"></use></svg><span><strong>Siap untuk langkah berikutnya</strong><small>Export Excel atau cetak nota analisis.</small></span></div></div>
+</section>    <!-- RESULTS SECTION (HIDDEN INITIALLY) -->
+    <div id="results-container" class="hidden space-y-6"><div class="results-heading no-print"><div><div class="eyebrow">DASHBOARD ANALISIS</div><h1>Setiap angka, lebih bermakna.</h1><p>Profil, kewajiban, dan gambaran kredit dalam satu tampilan.</p></div><div id="action-buttons" class="report-actions"><button id="btn-privacy-mode" class="btn btn-quiet" aria-pressed="false" title="Samarkan nama dan NIK pada tampilan"><svg class="icon " aria-hidden="true"><use href="#i-eye"></use></svg><span>Privasi</span></button><button id="btn-print-nota" class="btn btn-quiet"><svg class="icon " aria-hidden="true"><use href="#i-print"></use></svg><span>Cetak</span></button><button id="btn-export-excel" class="btn btn-primary"><svg class="icon " aria-hidden="true"><use href="#i-download"></use></svg><span>Export Excel</span></button><button id="btn-reset" class="btn btn-icon" aria-label="Analisis dokumen baru" title="Analisis dokumen baru"><svg class="icon " aria-hidden="true"><use href="#i-reset"></use></svg></button></div></div>
+
+      <!-- Print Only Header (Kop Dokumen Resmi BPR) -->
+      <header class="print-only print-header">
+        <div class="print-header-inner">
+          <div class="print-header-left">
+            <div class="print-bank-name">PT BPR MITRA SEJAHTERA BERSAMA</div>
+            <h1 class="print-doc-title">LEMBAR RESUME ANALISA SLIK OJK &amp; REKOMENDASI KREDIT</h1>
+            <p class="print-doc-subtitle">Sistem Informasi Debitur (iDeb OJK) — Dokumen Lampiran Pengajuan Pinjaman</p>
+          </div>
+          <div class="print-header-right">
+            <div class="print-badge-confidential">RAHASIA / INTERNAL BPR</div>
+            <div class="print-meta-item"><span>Tanggal Cetak:</span> <strong id="print-date">-</strong></div>
+            <div class="print-meta-item"><span>Status:</span> <strong>Diverifikasi Sistem</strong></div>
+          </div>
+        </div>
+      </header>
+
+      <!-- TOP GRID: DEBTOR PROFILE & INITIAL RECOMMENDATION -->
+      <div class="profile-grid grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+        <!-- Debtor Identity Card (2 Cols on lg) -->
+        <div class="debtor-card lg:col-span-2 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm card-box">
+          <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
+            <div class="flex items-center gap-2">
+              <span class="text-lg"><svg class="icon" aria-hidden="true"><use href="#i-user"></use></svg></span>
+              <h3 class="font-bold text-slate-900 text-sm">Profil debitur</h3>
+            </div>
+            <span class="text-xs bg-slate-100 text-slate-600 px-2.5 py-0.5 rounded-full font-medium">iDeb Individual</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+            <div class="bg-slate-50/90 p-3 rounded-xl border border-slate-100">
+              <span class="text-slate-400 text-[10px] font-semibold uppercase tracking-wider block">Nama Debitur</span>
+              <span id="deb-nama" class="font-extrabold text-slate-900 text-sm block mt-0.5">-</span>
+            </div>
+            <div class="bg-slate-50/90 p-3 rounded-xl border border-slate-100">
+              <span class="text-slate-400 text-[10px] font-semibold uppercase tracking-wider block">NIK / No KTP</span>
+              <span id="deb-nik" class="font-mono font-bold text-slate-800 text-sm block mt-0.5">-</span>
+            </div>
+            <div class="bg-slate-50/90 p-3 rounded-xl border border-slate-100">
+              <span class="text-slate-400 text-[10px] font-semibold uppercase tracking-wider block">Usia & Tgl Lahir</span>
+              <span id="deb-usia" class="font-bold text-slate-800 text-sm block mt-0.5">-</span>
+            </div>
+            <div class="bg-slate-50/90 p-3 rounded-xl border border-slate-100">
+              <span class="text-slate-400 text-[10px] font-semibold uppercase tracking-wider block">Pekerjaan & Lembaga</span>
+              <span id="deb-pekerjaan" class="font-bold text-slate-800 text-xs block mt-0.5 leading-snug">-</span>
+            </div>
+            <div class="bg-slate-50/90 p-3 rounded-xl border border-slate-100">
+              <span class="text-slate-400 text-[10px] font-semibold uppercase tracking-wider block">Status / Pendidikan</span>
+              <span id="deb-status" class="font-semibold text-slate-800 text-xs block mt-0.5">-</span>
+            </div>
+            <div class="sm:col-span-2 bg-slate-50/90 p-3 rounded-xl border border-slate-100">
+              <span class="text-slate-400 text-[10px] font-semibold uppercase tracking-wider block">Alamat Domisili</span>
+              <span id="deb-alamat" class="font-semibold text-slate-800 text-xs block mt-0.5 leading-snug">-</span>
+            </div>
+            <div class="bg-slate-50/90 p-3 rounded-xl border border-slate-100">
+              <span class="text-slate-400 text-[10px] font-semibold uppercase tracking-wider block">Data Ibu Kandung</span>
+              <span id="deb-ibu" class="font-semibold text-slate-800 text-xs block mt-0.5">-</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Initial Committee Recommendation Box -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm card-box flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
+              <div class="flex items-center gap-2">
+                <span class="text-lg"><svg class="icon" aria-hidden="true"><use href="#i-scale"></use></svg></span>
+                <h3 class="font-bold text-slate-900 text-sm">Rekomendasi awal</h3>
+              </div>
+            </div>
+            <div id="rekomendasi-box" class="p-3.5 rounded-xl border">
+              <div class="text-xs uppercase font-bold tracking-wider mb-1" id="rekomendasi-status">-</div>
+              <p class="text-xs leading-relaxed opacity-90" id="rekomendasi-alasan">-</p>
+            </div>
+          </div>
+          <div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+            <span>Status Kol Terburuk:</span>
+            <span id="badge-kol-terburuk" class="px-2.5 py-1 rounded font-bold text-xs">-</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 4 EXECUTIVE METRIC CARDS -->
+      <div class="metric-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- Card 1: Total Baki Debet -->
+        <div class="metric-card bg-white rounded-2xl p-4 border border-slate-200 shadow-sm card-box flex items-center justify-between">
+          <div>
+            <span class="text-xs font-medium text-slate-500 block">Total Baki Debet (Kewajiban)</span>
+            <span id="val-total-baki-debet" class="text-lg font-black text-slate-900 block mt-0.5">Rp 0</span>
+            <span class="text-[11px] text-slate-400">Total sisa hutang pokok berjalan</span>
+          </div>
+          <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-lg"><svg class="icon" aria-hidden="true"><use href="#i-wallet"></use></svg></div>
+        </div>
+
+        <!-- Card 2: Total Plafon -->
+        <div class="metric-card bg-white rounded-2xl p-4 border border-slate-200 shadow-sm card-box flex items-center justify-between">
+          <div>
+            <span class="text-xs font-medium text-slate-500 block">Total Plafon Pinjaman</span>
+            <span id="val-total-plafon" class="text-lg font-black text-slate-900 block mt-0.5">Rp 0</span>
+            <span class="text-[11px] text-slate-400">Batas kredit keseluruhan</span>
+          </div>
+          <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold text-lg"><svg class="icon" aria-hidden="true"><use href="#i-card"></use></svg></div>
+        </div>
+
+        <!-- Card 3: Estimasi Total Angsuran -->
+        <div class="metric-card bg-white rounded-2xl p-4 border border-slate-200 shadow-sm card-box flex items-center justify-between">
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="text-xs font-medium text-slate-500 block">Perkiraan Beban Angsuran</span>
+              <a href="kamus.html#metode-angsuran" class="text-[10px] bg-amber-100 text-amber-800 px-1.5 py-0.2 rounded font-bold hover:bg-amber-200 transition" title="Lihat metode kalkulasi Flat / Anuitas di Kamus SLIK">Perkiraan</a>
+            </div>
+            <span id="val-total-angsuran" class="text-lg font-black text-slate-900 block mt-0.5">~Rp 0 / bln</span>
+            <span class="text-[10px] text-slate-400 block mt-0.5 leading-snug">*Kalkulasi matematis. SLIK OJK tidak memuat slip tagihan riil.</span>
+          </div>
+          <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center font-bold text-lg"><svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg></div>
+        </div>
+
+        <!-- Card 4: Fasilitas Aktif & Bank -->
+        <div class="metric-card bg-white rounded-2xl p-4 border border-slate-200 shadow-sm card-box flex items-center justify-between">
+          <div>
+            <span class="text-xs font-medium text-slate-500 block">Jumlah Fasilitas</span>
+            <span id="val-total-fasilitas" class="text-lg font-black text-slate-900 block mt-0.5">-</span>
+            <span class="text-[11px] text-slate-400">Tersebar di berbagai lembaga</span>
+          </div>
+          <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-lg"><svg class="icon" aria-hidden="true"><use href="#i-bank"></use></svg></div>
+        </div>
+      </div>
+
+      <!-- BREAKDOWN BY LENDER TYPE (Bank, BPR, Leasing, Fintech) -->
+      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm card-box">
+        <h3 class="font-bold text-slate-900 text-sm mb-3">Sebaran lembaga keuangan</h3>
+        <div id="breakdown-ljk-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- TAKEOVER SUMMARY BANNER (ACTIVE WHEN CHECKBOXES ARE CHECKED) -->
+      <div id="takeover-summary-banner" class="hidden bg-amber-500 text-white rounded-2xl p-4 shadow-md flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center font-bold text-lg"><svg class="icon" aria-hidden="true"><use href="#i-reset"></use></svg></div>
+          <div>
+            <h4 class="font-bold text-sm">Simulasi Take-Over Fasilitas oleh BPR</h4>
+            <p class="text-xs opacity-90"><span id="takeover-count">0 Fasilitas</span> ditandai untuk dilunasi / dialihkan ke BPR ini.</p>
+          </div>
+        </div>
+        <div class="text-right">
+          <span class="text-xs block opacity-90">Total Dana Pelunasan / Take-Over:</span>
+          <span id="takeover-total-dana" class="text-lg font-black block">Rp 0</span>
+        </div>
+      </div>
+
+      <!-- FACILITIES DETAIL TABLE -->
+      <div class="facilities-panel bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden card-box">
+        <!-- Table Header & Filters -->
+        <div class="p-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="font-bold text-slate-900 text-sm">Rincian fasilitas kredit</h3>
+            <p class="text-xs text-slate-500">Beri centang pada kolom pertama jika fasilitas tersebut direncanakan untuk di-take over.</p>
+          </div>
+
+          <!-- Filter Pills -->
+          <div class="flex flex-wrap items-center gap-1.5 no-print">
+            <button class="filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition" data-filter="all" aria-pressed="true">Fasilitas Aktif</button>
+            <button class="filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-gray-100 text-gray-700 hover:bg-gray-200 transition" data-filter="all_history" aria-pressed="false">Semua Riwayat</button>
+            <button class="filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-gray-100 text-gray-700 hover:bg-gray-200 transition" data-filter="lunas" aria-pressed="false">Riwayat Lunas</button>
+            <button class="filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-gray-100 text-gray-700 hover:bg-gray-200 transition" data-filter="bank" aria-pressed="false">Bank Umum</button>
+            <button class="filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-gray-100 text-gray-700 hover:bg-gray-200 transition" data-filter="bpr" aria-pressed="false">BPR</button>
+            <button class="filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-gray-100 text-gray-700 hover:bg-gray-200 transition" data-filter="leasing" aria-pressed="false">Leasing</button>
+            <button class="filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-gray-100 text-gray-700 hover:bg-gray-200 transition" data-filter="fintech" aria-pressed="false">Fintech/Paylater</button>
+            <button class="filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-gray-100 text-gray-700 hover:bg-gray-200 transition" data-filter="warning" aria-pressed="false">⚠️ Nunggak / Kol > 1</button>
+          </div>
+        </div>
+
+        <!-- Table View -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-100/80 text-slate-700 font-bold border-b border-slate-200 text-[11px] uppercase tracking-wider">
+              <tr>
+                <th class="py-3 px-2 text-center w-12" title="Tandai fasilitas untuk di-takeover / dilunasi">Opsi</th>
+                <th class="py-3 px-2 text-center w-8">No</th>
+                <th class="py-3 px-4">Lembaga Penyalur (LJK) & Fasilitas</th>
+                <th class="py-3 px-3 text-right whitespace-nowrap">Baki Debet & Plafon</th>
+                <th class="py-3 px-3 text-right whitespace-nowrap" title="Estimasi matematis berdasarkan Plafon, Bunga & Tenor (Bunga Flat / Anuitas / Syariah). Klik ✏️ pada baris untuk koreksi manual sesuai jadwal riil bank">
+                  Angsuran / Bln <span class="text-[10px] font-semibold text-amber-600">(Perkiraan)</span> <a href="kamus.html#metode-angsuran" class="text-blue-600 hover:underline" title="Buka penjelasan di Kamus SLIK"><svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg></a>
+                </th>
+                <th class="py-3 px-3 text-center whitespace-nowrap">Kualitas & DPD</th>
+                <th class="py-3 px-3 text-center whitespace-nowrap">Riwayat 12 Bln</th>
+                <th class="py-3 px-3 max-w-[200px]">Agunan / Jaminan</th>
+              </tr>
+            </thead>
+            <tbody id="table-fasilitas-body" class="divide-y divide-slate-100">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- DSR (DEBT SERVICE RATIO) CALCULATOR CARD -->
+      <div id="dsr-calculator-card" class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm card-box dsr-section">
+        <!-- Mode Layar: Form Interaktif Simulasi AO (Hanya tampil di layar) -->
+        <div class="dsr-screen-view no-print">
+          <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-100">
+            <div class="flex items-center gap-2">
+              <span class="text-xl"><svg class="icon" aria-hidden="true"><use href="#i-calculator"></use></svg></span>
+              <div>
+                <h3 class="font-bold text-slate-900 text-sm">Simulasikan kapasitas angsuran</h3>
+                <p class="text-xs text-slate-500">Hitung kemampuan debitur mengangsur pinjaman baru di BPR Anda setelah dikurangi beban yang ada. <a href="kamus.html#asal-pendapatan" class="text-indigo-600 font-bold hover:underline">Panduan Pendapatan & DSR ↗</a></p>
+              </div>
+            </div>
+            <span id="dsr-status-badge" class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-slate-200 text-slate-700">DSR Belum Dihitung</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <!-- Input 1: Penghasilan Bulanan -->
+            <div>
+              <label for="dsr-penghasilan" class="block text-xs font-bold text-slate-700 mb-1 flex items-center justify-between">
+                <span>Estimasi Penghasilan Bersih (Rp/Bln)</span>
+                <span class="text-[10px] text-indigo-600 font-semibold bg-indigo-50 px-1.5 py-0.2 rounded" title="Data pendapatan berasal dari Slip Gaji / Rekening Koran / Laba Usaha debitur (tidak ada di SLIK OJK)">Input AO</span>
+              </label>
+              <input type="number" id="dsr-penghasilan" value="15000000" step="500000" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm font-semibold text-slate-800 focus:ring-2 focus:ring-blue-500 focus:outline-none">
+              <span class="text-[10px] text-slate-400 mt-1 block">Berdasarkan Slip Gaji / Rekening Koran / Lap. Keuangan</span>
+            </div>
+
+            <!-- Input 2: Usulan Plafon Pinjaman BPR -->
+            <div>
+              <label for="dsr-plafon-bpr" class="block text-xs font-bold text-slate-700 mb-1">Usulan Plafon di BPR (Rp)</label>
+              <input type="number" id="dsr-plafon-bpr" value="50000000" step="1000000" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm font-semibold text-slate-800 focus:ring-2 focus:ring-blue-500 focus:outline-none">
+              <span class="text-[10px] text-slate-400 mt-1 block">Nominal kredit yang diajukan ke BPR</span>
+            </div>
+
+            <!-- Input 3: Bunga & Tenor -->
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label for="dsr-bunga-bpr" class="block text-xs font-bold text-slate-700 mb-1">Bunga (%/thn)</label>
+                <input type="number" id="dsr-bunga-bpr" value="12" step="0.5" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm font-semibold text-slate-800 focus:ring-2 focus:ring-blue-500 focus:outline-none">
+              </div>
+              <div>
+                <label for="dsr-tenor-bpr" class="block text-xs font-bold text-slate-700 mb-1">Tenor (Bln)</label>
+                <input type="number" id="dsr-tenor-bpr" value="36" step="6" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm font-semibold text-slate-800 focus:ring-2 focus:ring-blue-500 focus:outline-none">
+              </div>
+            </div>
+
+            <!-- Result Card -->
+            <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 flex flex-col justify-between">
+              <div class="text-xs">
+                <span class="text-slate-500 block">Simulasi Angsuran BPR Baru: <span class="text-[10px] text-amber-600 font-medium">(Perkiraan)</span></span>
+                <span id="val-angsuran-bpr-simulasi" class="font-bold text-blue-700 text-sm block">Rp 0 / bln</span>
+              </div>
+              <div class="pt-2 border-t border-slate-200 mt-2 grid grid-cols-2 text-xs">
+                <div>
+                  <span class="text-slate-500 block text-[10px]">DSR Existing:</span>
+                  <span id="dsr-pct-existing" class="font-bold text-slate-800">0%</span>
+                </div>
+                <div>
+                  <span class="text-slate-500 block text-[10px]">DSR Total:</span>
+                  <span id="dsr-pct-total" class="font-black text-indigo-700">0%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="dsr-note mt-3 p-2.5 bg-blue-50/60 rounded-xl border border-blue-100 flex items-center justify-between text-xs text-blue-900">
+            <div class="flex items-center gap-2">
+              <span class="text-base"><svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg></span>
+              <span id="dsr-analysis-note">DSR berada di batas aman.</span>
+              <a href="kamus.html#dsr-dan-takeover" class="text-indigo-700 underline text-[11px] font-semibold ml-2 hover:text-indigo-900">Kamus DSR & Take-Over ↗</a>
+            </div>
+            <div>
+              <span class="text-slate-500">Sisa Kapasitas Kas: </span>
+              <span id="dsr-sisa-income" class="font-bold text-emerald-700">Rp 0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mode Cetak: Scorecard Analisa Kapasitas Angsuran & DSR Komite Kredit BPR -->
+        <div class="print-only dsr-print-summary">
+          <div class="print-section-title">
+            <span class="print-section-num">III</span>
+            <h3>ANALISA KAPASITAS ANGSURAN &amp; KELAYAKAN DEBT SERVICE RATIO (DSR)</h3>
+          </div>
+          <table class="print-scorecard-table">
+            <tbody>
+              <tr>
+                <td class="print-sc-label">Estimasi Penghasilan Bersih (AO)</td>
+                <td class="print-sc-val"><strong id="print-dsr-penghasilan">Rp 15.000.000</strong><span class="print-sc-sub">Verifikasi slip gaji / mutasi rekening debitur</span></td>
+                <td class="print-sc-label">Total Beban Angsuran Berjalan</td>
+                <td class="print-sc-val"><strong id="print-dsr-angsuran-existing">Rp 0 / bln</strong><span class="print-sc-sub">Setelah dikurangi fasilitas take-over</span></td>
+              </tr>
+              <tr>
+                <td class="print-sc-label">Usulan Plafon Kredit BPR</td>
+                <td class="print-sc-val"><strong id="print-dsr-plafon">Rp 50.000.000</strong><span class="print-sc-sub">Suku Bunga: <span id="print-dsr-bunga-tenor">12% p.a. / 36 Bln</span></span></td>
+                <td class="print-sc-label">Simulasi Angsuran BPR Baru</td>
+                <td class="print-sc-val"><strong id="print-dsr-angsuran-bpr">Rp 0 / bln</strong><span class="print-sc-sub">Kalkulasi anuitas pinjaman baru</span></td>
+              </tr>
+              <tr class="print-sc-highlight">
+                <td class="print-sc-label">Rasio DSR Berjalan (Existing)</td>
+                <td class="print-sc-val"><strong id="print-dsr-pct-existing">0%</strong></td>
+                <td class="print-sc-label">Rasio DSR Total (+ BPR Baru)</td>
+                <td class="print-sc-val"><strong id="print-dsr-pct-total" class="print-dsr-pct-total">0%</strong><span class="print-sc-sub">Batas Maksimal Kebijakan BPR: 40%</span></td>
+              </tr>
+              <tr>
+                <td class="print-sc-label">Sisa Kapasitas Kas (Surplus)</td>
+                <td class="print-sc-val" colspan="3"><strong id="print-dsr-sisa-income" class="print-surplus-val">Rp 0</strong><span class="print-sc-sub">Surplus kas bersih setelah seluruh kewajiban angsuran</span></td>
+              </tr>
+              <tr class="print-sc-conclusion">
+                <td class="print-sc-label">Kesimpulan Komite Analis</td>
+                <td class="print-sc-val" colspan="3">
+                  <span id="print-dsr-status" class="print-badge-status">DSR BELUM DIHITUNG</span>
+                  <span id="print-dsr-note" class="print-note-text">-</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- PRINT SIGNATURE BLOCK (ONLY VISIBLE ON PRINT) -->
+      <div class="print-only print-signature-block">
+        <div class="print-signature-title">IV. LEMBAR PENGESAHAN &amp; KEPUTUSAN KOMITE KREDIT BPR</div>
+        <div class="print-signature-grid">
+          <div class="print-sig-col">
+            <div class="print-sig-role">Dibuat Oleh:</div>
+            <div class="print-sig-sub">Account Officer (AO)</div>
+            <div class="print-sig-space"></div>
+            <div class="print-sig-line"></div>
+            <div class="print-sig-name">( ............................................ )</div>
+            <div class="print-sig-date">Tgl: .................................</div>
+          </div>
+          <div class="print-sig-col">
+            <div class="print-sig-role">Diverifikasi Oleh:</div>
+            <div class="print-sig-sub">Analis Kredit</div>
+            <div class="print-sig-space"></div>
+            <div class="print-sig-line"></div>
+            <div class="print-sig-name">( ............................................ )</div>
+            <div class="print-sig-date">Tgl: .................................</div>
+          </div>
+          <div class="print-sig-col">
+            <div class="print-sig-role">Disetujui Oleh:</div>
+            <div class="print-sig-sub">Kepala Bagian Kredit</div>
+            <div class="print-sig-space"></div>
+            <div class="print-sig-line"></div>
+            <div class="print-sig-name">( ............................................ )</div>
+            <div class="print-sig-date">Tgl: .................................</div>
+          </div>
+          <div class="print-sig-col">
+            <div class="print-sig-role">Keputusan Komite:</div>
+            <div class="print-sig-sub">Direksi / Komite Kredit</div>
+            <div class="print-sig-space"></div>
+            <div class="print-sig-line"></div>
+            <div class="print-sig-name">( ............................................ )</div>
+            <div class="print-sig-date">Tgl: .................................</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+<section id="pro-banner" class="pro-banner no-print"><div class="pro-mark"><svg class="icon " aria-hidden="true"><use href="#i-bank"></use></svg></div><div><span class="eyebrow">DIRANCANG UNTUK TIM ANDA</span><h2>Satu standar analisis untuk seluruh kantor.</h2><p>Sesuaikan template laporan dan kebutuhan kerja BPR Anda dengan SLIK Analyzer Pro.</p></div><a class="btn btn-quiet" href="https://wa.me/?text=Halo%20saya%20tertarik%20dengan%20Lisensi%20SLIK%20OJK%20Analyzer%20Pro%20untuk%20kantor%20BPR%20saya" target="_blank" rel="noopener noreferrer">Diskusikan kebutuhan <svg class="icon " aria-hidden="true"><use href="#i-arrowUp"></use></svg></a></section></main><footer id="app-footer" class="site-footer no-print"><div class="footer-left"><span class="footer-copy">&copy; 2026 <strong>Wasis Sarwo Estu</strong> <span class="footer-separator">|</span> <span class="footer-company">PT ESTU WEB HOST</span></span></div><div class="footer-center"><span class="badge-bpr-hebat"><svg class="icon" aria-hidden="true"><use href="#i-spark"></use></svg> Dibuat gratis untuk BPR Hebat</span></div><div class="footer-right"><span>SLIK OJK Analyzer &bull; BPR Edition</span></div></footer></div><div id="loading-overlay" class="loading-overlay hidden" role="status" aria-live="polite"><div class="loading-card"><span class="loading-spinner"></span><h2 id="loading-text">Sedang memproses dokumen...</h2><p>Menyusun data menjadi gambaran yang lebih jelas.</p><span><svg class="icon " aria-hidden="true"><use href="#i-shield"></use></svg> Pemrosesan lokal di perangkat Anda</span></div></div><script src="vendor/pdf.min.js"></script><script src="vendor/exceljs.min.js"></script><script src="vendor/xlsx.full.min.js"></script><script src="js/sample_data.js"></script><script src="js/slik_analyzer.js"></script><script src="js/slik_parser.js"></script><script src="js/exporter.js"></script><script src="js/ui.js"></script><script src="js/app.js"></script></body>
+</html>

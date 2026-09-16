@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#142532">
+  <meta name="description" content="Referensi istilah SLIK, kolektibilitas, metode angsuran, dan simulasi DSR untuk ruang kerja analis kredit.">
+  <title>Kamus & Metodologi — SLIK Analyzer</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/utilities.css">
+  <link rel="stylesheet" href="css/custom.css">
+  <link rel="stylesheet" href="css/premium.css">
+</head>
+<body class="app-page library-page"><a class="skip-link" href="#main-content">Lewati ke konten</a><svg xmlns="http://www.w3.org/2000/svg" class="icon-sprite" aria-hidden="true"><defs><symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M12 5.5C9 3.5 5 3.5 2.5 4.5v15c3-1 6.5-1 9.5 1 3-2 6.5-2 9.5-1v-15c-2.5-1-6.5-1-9.5 1Zm0 0v15"/><path d="M6 8h3m-3 4h3m6-4h3m-3 4h3"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol><symbol id="i-arrowUp" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol><symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></symbol><symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8m-8 4h5"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 3v17h17M8 15l4-5 4 3 5-7"/></symbol><symbol id="i-calculator" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 11h1m3 0h1m3 0h.01M8 15h1m3 0h1m3 0h.01M8 19h1m3 0h1m3 0h.01"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol><symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6Zm11-2h1"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 1 8M3 4v6h6"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="m9 5 11 7-11 7Z"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol><symbol id="i-bank" viewBox="0 0 24 24"><path d="m2 8 10-5 10 5ZM4 21h16M5 11v6m5-6v6m4-6v6m5-6v6M3 18h18"/></symbol><symbol id="i-wallet" viewBox="0 0 24 24"><path d="M20 8V5H5a3 3 0 0 0 0 6h16v9H5a3 3 0 0 1-3-3V8m14 6h5v3h-5Z"/></symbol><symbol id="i-card" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 10h20M6 15h4"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18m-13 5h3"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></symbol><symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18m-5 0h10M4 7h16M5 7l-3 7h6L5 7Zm14 0-3 7h6l-3-7Z"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol><symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5ZM20 2v4m-2-2h4"/></symbol><symbol id="i-car" viewBox="0 0 24 24"><path d="m5 6-3 7v5h20v-5l-3-7ZM2 13h20M6 18v3m12-3v3M6 15h1m10 0h1"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 5h4m-3 14h2"/></symbol><symbol id="i-edit" viewBox="0 0 24 24"><path d="m16 3 5 5-12 12-6 1 1-6ZM14 5l5 5"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/></symbol></defs></svg><aside class="sidebar no-print" aria-label="Navigasi utama">
+  <a class="brand" href="index.html" aria-label="SLIK Analyzer beranda"><span class="brand-mark"><svg class="icon " aria-hidden="true"><use href="#i-chart"></use></svg></span><span class="brand-word">slik<span>.</span><small>ANALYZER</small></span></a>
+  <div class="workspace-label">BPR EDITION <span>WORKSPACE</span></div>
+  <div class="nav-label">RUANG KERJA</div>
+  <nav class="main-nav">
+    <a href="index.html" class="nav-item " ><svg class="icon " aria-hidden="true"><use href="#i-grid"></use></svg><span>Dashboard</span><svg class="icon nav-chevron" aria-hidden="true"><use href="#i-chevron"></use></svg></a>
+    <a href="kamus.html" class="nav-item active" aria-current="page"><svg class="icon " aria-hidden="true"><use href="#i-book"></use></svg><span>Kamus SLIK</span><svg class="icon nav-chevron" aria-hidden="true"><use href="#i-chevron"></use></svg></a>
+  </nav>
+  <div class="sidebar-guides"><div class="nav-label">PANDUAN ANALISIS</div>
+    <a href="kamus.html#metode-angsuran">Metode perhitungan <svg class="icon " aria-hidden="true"><use href="#i-arrowUp"></use></svg></a>
+    <a href="kamus.html#dpd-dan-kol">Kolektibilitas kredit <svg class="icon " aria-hidden="true"><use href="#i-arrowUp"></use></svg></a>
+    <a href="kamus.html#dsr-dan-takeover">Memahami DSR <svg class="icon " aria-hidden="true"><use href="#i-arrowUp"></use></svg></a>
+  </div>
+  <div class="sidebar-bottom"><div class="local-card"><svg class="icon " aria-hidden="true"><use href="#i-shield"></use></svg><strong>Dokumen tetap di perangkat Anda.</strong><p>Analisis PDF langsung, tanpa unggah ke server.</p><span><i></i> Pemrosesan lokal</span></div>
+    <div class="workspace-profile"><span class="workspace-avatar">BPR</span><div><strong>Ruang kerja BPR</strong><small>Analisis kredit profesional</small></div></div>
+  </div>
+</aside><div class="app-shell"><header class="topbar no-print" id="navbar-header"><div class="breadcrumbs"><svg class="icon " aria-hidden="true"><use href="#i-grid"></use></svg><span>Ruang kerja</span><span class="breadcrumb-divider">/</span><strong>Kamus SLIK</strong></div><div class="topbar-meta"><span class="local-status"><i></i> Lokal di perangkat</span><span class="topbar-date"><svg class="icon " aria-hidden="true"><use href="#i-calendar"></use></svg><time id="workspace-date"></time></span></div></header><main class="workspace-main" id="main-content"><div class="page-heading"><div><div class="eyebrow">REFERENSI UNTUK ANALIS</div><h1>Kamus & metodologi</h1></div><a href="index.html" class="text-link">Buka dashboard <svg class="icon " aria-hidden="true"><use href="#i-arrowUp"></use></svg></a></div><section class="library-hero"><div class="library-hero-copy"><span class="hero-tag"><span></span> PUSAT PENGETAHUAN</span><h1>Pahami istilahnya.<br><em>Pertajam analisisnya.</em></h1><p>Referensi praktis untuk membaca SLIK, memahami perhitungan, dan mengenali indikator kredit.</p><div class="search-field"><svg class="icon " aria-hidden="true"><use href="#i-search"></use></svg><label class="sr-only" for="kamus-search">Cari istilah atau topik SLIK</label><input id="kamus-search" type="search" placeholder="Cari istilah, misalnya kolektibilitas..." autocomplete="off"><button id="clear-search" class="search-clear hidden" aria-label="Hapus pencarian"><svg class="icon " aria-hidden="true"><use href="#i-close"></use></svg></button><kbd id="search-shortcut">/</kbd></div><div class="popular-searches"><span>Sering dicari:</span><button data-search="Kolektibilitas">Kolektibilitas</button><button data-search="Angsuran">Angsuran</button><button data-search="DSR">DSR</button></div></div><div class="library-visual" aria-hidden="true"><div class="library-orbit"></div><div class="book-cover"><span>THE CREDIT<br>HANDBOOK</span><svg class="icon " aria-hidden="true"><use href="#i-book"></use></svg><div>SLIK<span>01 &mdash; 07</span></div></div><span class="book-note">Perspektif yang lebih luas.<br>Keputusan yang lebih terarah.</span></div></section><div class="knowledge-layout"><aside class="topic-sidebar" aria-label="Daftar topik"><div class="topic-nav-label">DALAM PANDUAN INI <span>07</span></div><nav class="topic-nav"><a href="#ikhtisar-slik" data-topic="ikhtisar-slik"><span>01</span>Memahami SLIK<svg class="icon " aria-hidden="true"><use href="#i-chevron"></use></svg></a><a href="#metode-angsuran" data-topic="metode-angsuran"><span>02</span>Metode angsuran<svg class="icon " aria-hidden="true"><use href="#i-chevron"></use></svg></a><a href="#asal-pendapatan" data-topic="asal-pendapatan"><span>03</span>Penghasilan debitur<svg class="icon " aria-hidden="true"><use href="#i-chevron"></use></svg></a><a href="#dpd-dan-kol" data-topic="dpd-dan-kol"><span>04</span>DPD & kolektibilitas<svg class="icon " aria-hidden="true"><use href="#i-chevron"></use></svg></a><a href="#baki-debet-plafon" data-topic="baki-debet-plafon"><span>05</span>Baki debet & plafon<svg class="icon " aria-hidden="true"><use href="#i-chevron"></use></svg></a><a href="#agunan-kredit" data-topic="agunan-kredit"><span>06</span>Agunan kredit<svg class="icon " aria-hidden="true"><use href="#i-chevron"></use></svg></a><a href="#dsr-dan-takeover" data-topic="dsr-dan-takeover"><span>07</span>DSR & take-over<svg class="icon " aria-hidden="true"><use href="#i-chevron"></use></svg></a></nav><a href="index.html" class="topic-callout"><svg class="icon " aria-hidden="true"><use href="#i-chart"></use></svg><strong>Dari pemahaman<br>ke analisis.</strong><span>Terapkan pada dokumen Anda <svg class="icon " aria-hidden="true"><use href="#i-arrow"></use></svg></span></a></aside><div class="knowledge-main"><div class="article-toolbar"><span>Jelajahi pengetahuan SLIK</span><span id="search-result-count" role="status" aria-live="polite">7 topik tersedia</span></div><div id="kamus-content" class="article-list">      <!-- SECTION 1: SIFAT ASLI DOKUMEN SLIK OJK -->
+      <section id="ikhtisar-slik" class="kamus-item bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+        <div class="flex items-center gap-3 mb-4 pb-3 border-b border-slate-100">
+          <span class="article-number">01</span>
+          <div>
+            <h2 class="article-title">Memahami dokumen SLIK</h2>
+            <p class="text-xs text-slate-500">Perbedaan fundamental antara Sistem Biro Kredit dengan Billing Penagihan Bank</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs leading-relaxed text-slate-700">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <h4 class="font-extrabold text-slate-900 text-sm mb-2 flex items-center gap-2">
+              <span class="text-emerald-600">✅</span> Apa yang Tercatat di SLIK OJK?
+            </h4>
+            <ul class="list-disc list-inside space-y-1 text-slate-600">
+              <li><strong>Plafon Awal & Plafon Efektif:</strong> Nilai komitmen atau pagu kredit awal.</li>
+              <li><strong>Baki Debet:</strong> Sisa pokok hutang per posisi tanggal data pelapor.</li>
+              <li><strong>Suku Bunga & Jenis Bunga:</strong> Persentase suku bunga tahunan (% p.a.) serta sifat bunga (Fixed / Floating).</li>
+              <li><strong>Periode Waktu:</strong> Tanggal Awal Kredit, Tanggal Mulai, Tanggal Jatuh Tempo.</li>
+              <li><strong>Kualitas Riwayat:</strong> Kolektibilitas (1-5) dan Jumlah Hari Tunggakan (DPD) 12-24 bulan terakhir.</li>
+              <li><strong>Agunan:</strong> Bukti kepemilikan (SHM/BPKB) dan nilai taksasi pelapor.</li>
+            </ul>
+          </div>
+
+          <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200">
+            <h4 class="font-extrabold text-amber-900 text-sm mb-2 flex items-center gap-2">
+              <span class="text-amber-600">❌</span> Apa yang TIDAK Ada di SLIK OJK?
+            </h4>
+            <ul class="list-disc list-inside space-y-1.5 text-amber-900">
+              <li><strong>Nominal Angsuran Bulanan Riil:</strong> SLIK OJK adalah sistem pelaporan paparan risiko kredit (*credit bureau exposure*), bukan buku besar akuntansi penagihan (*core banking billing*). SLIK tidak mencatat slip tagihan bulanan.</li>
+              <li><strong>Data Gaji / Penghasilan Debitur:</strong> SLIK OJK sama sekali tidak mengetahui berapa penghasilan bersih bulanan debitur.</li>
+              <li><strong>Alasan Tunggakan:</strong> SLIK hanya mencatat angka hari keterlambatan tanpa alasan sosiologis/ekonomis.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: METODOLOGI ANGSURAN -->
+      <section id="metode-angsuran" class="kamus-item bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+        <div class="flex items-center gap-3 mb-4 pb-3 border-b border-slate-100">
+          <span class="article-number">02</span>
+          <div>
+            <h2 class="article-title">Bagaimana angsuran diperkirakan?</h2>
+            <p class="text-xs text-slate-500">Bagaimana sistem mengestimasi beban cicilan bulanan dari data parameter SLIK</p>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-blue-50 border border-blue-200 text-xs text-blue-900 mb-5 leading-relaxed">
+          <strong>Prinsip Transparansi:</strong> Karena SLIK OJK tidak mencantumkan nominal tagihan angsuran bulanan, sistem kami menghitungnya secara matematis berdasarkan <em>Plafon, Suku Bunga, Tenor, dan Jenis Bunga</em>. Angka ini ditampilkan sebagai <strong>perkiraan (~Rp ...)</strong> dan Analis/AO dapat mengoreksinya menggunakan tombol <strong>✏️ Edit</strong> jika debitur membawa jadwal tagihan riil dari bank.
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 text-xs">
+          <!-- Card Flat -->
+          <div class="p-4 rounded-xl border border-slate-200 bg-white flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-extrabold text-slate-900 text-sm">A. Bunga Flat / Fixed</span>
+                <span class="px-2 py-0.5 rounded bg-blue-100 text-blue-800 font-bold text-[10px]">Standar BPR</span>
+              </div>
+              <p class="text-slate-600 mb-3 leading-relaxed">
+                Umumnya digunakan pada kredit modal kerja BPR, kredit konsumsi, leasing kendaraan, dan koperasi. Porsi pokok dan bunga bernilai tetap setiap bulan dari plafon awal pinjaman.
+              </p>
+              <div class="p-3 bg-slate-50 rounded-lg font-mono text-[11px] text-slate-800 mb-3 space-y-1 border border-slate-100">
+                <div>Pokok = Plafon Awal / Tenor</div>
+                <div>Bunga = (Plafon Awal × Rate) / 12</div>
+                <div class="font-bold text-indigo-700">Total = Pokok + Bunga</div>
+              </div>
+            </div>
+            <div class="p-2.5 bg-emerald-50 rounded-lg text-emerald-900 text-[11px] border border-emerald-100">
+              <strong>Contoh Riil Kasus Anda:</strong><br>
+              Plafon: Rp 250.000.000, Tenor: 120 bln, Bunga: 4% Flat.<br>
+              • Pokok: Rp 2.083.400 / bln<br>
+              • Bunga: Rp 833.400 / bln<br>
+              <strong>Total Angsuran: Rp 2.916.800 / bln</strong> (Cocok 100% dengan slip bank!)
+            </div>
+          </div>
+
+          <!-- Card Anuitas -->
+          <div class="p-4 rounded-xl border border-slate-200 bg-white flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-extrabold text-slate-900 text-sm">B. Bunga Efektif / Anuitas</span>
+                <span class="px-2 py-0.5 rounded bg-purple-100 text-purple-800 font-bold text-[10px]">Bank Umum & KPR</span>
+              </div>
+              <p class="text-slate-600 mb-3 leading-relaxed">
+                Porsi bunga dihitung dari saldo sisa pokok pinjaman (Baki Debet). Pada anuitas, total cicilan tetap sama setiap bulan, namun komposisi pokok membesar dan bunga mengecil seiring waktu.
+              </p>
+              <div class="p-3 bg-slate-50 rounded-lg font-mono text-[11px] text-slate-800 mb-3 space-y-1 border border-slate-100">
+                <div>r = Suku Bunga Tahunan / 12</div>
+                <div class="font-bold text-indigo-700">PMT = P × [r(1+r)ⁿ] / [(1+r)ⁿ - 1]</div>
+              </div>
+            </div>
+            <div class="p-2.5 bg-slate-50 rounded-lg text-slate-600 text-[11px] border border-slate-200">
+              <strong>Kapan Menggunakan Ini?</strong><br>
+              Jika pada kolom Jenis Suku Bunga SLIK tercatat <em>"Efektif"</em>, <em>"Anuitas"</em>, atau <em>"Floating"</em>.
+            </div>
+          </div>
+
+          <!-- Card Syariah -->
+          <div class="p-4 rounded-xl border border-slate-200 bg-white flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-extrabold text-slate-900 text-sm">C. Pembiayaan Syariah</span>
+                <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-[10px]">BPRS & Bank Syariah</span>
+              </div>
+              <p class="text-slate-600 mb-3 leading-relaxed">
+                Tidak mengenal istilah bunga pinjaman, melainkan menggunakan prinsip jual beli dengan margin keuntungan (Murabahah), sewa manfaat (Ijarah), atau bagi hasil (Musyarakah/Mudharabah).
+              </p>
+              <div class="p-3 bg-slate-50 rounded-lg font-mono text-[11px] text-slate-800 mb-3 space-y-1 border border-slate-100">
+                <div>Harga Jual = Harga Beli + Margin</div>
+                <div class="font-bold text-indigo-700">Cicilan = Harga Jual / Tenor</div>
+              </div>
+            </div>
+            <div class="p-2.5 bg-slate-50 rounded-lg text-slate-600 text-[11px] border border-slate-200">
+              <strong>Karakteristik:</strong><br>
+              Nilai angsuran bulanan pada akad Murabahah & Ijarah bersifat tetap (*fixed*) hingga jatuh tempo, mirip dengan perhitungan Bunga Flat.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: DARI MANA PENDAPATAN -->
+      <section id="asal-pendapatan" class="kamus-item bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+        <div class="flex items-center gap-3 mb-4 pb-3 border-b border-slate-100">
+          <span class="article-number">03</span>
+          <div>
+            <h2 class="article-title">Mengenal penghasilan debitur</h2>
+            <p class="text-xs text-slate-500">Mengapa input penghasilan diisi secara manual oleh Account Officer (AO)</p>
+          </div>
+        </div>
+
+        <div class="text-xs leading-relaxed text-slate-700 space-y-4">
+          <p>
+            Di dalam dokumen SLIK OJK, data debitur hanya mencantumkan <strong>Data Pekerjaan</strong> (contoh: <em>Eksekutif - BPR BANK GIRI SUKA DANA</em>), namun <strong>tidak memuat slip gaji atau nominal penghasilan per bulan</strong>.
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50">
+              <span class="font-bold text-slate-900 block text-sm mb-1">1. Calon Debitur Karyawan / ASN</span>
+              <p class="text-slate-600">AO mengambil data dari <strong>Slip Gaji resmi 3 bulan terakhir</strong> yang ditandatangani bendahara, ditambah rekening payroll.</p>
+            </div>
+
+            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50">
+              <span class="font-bold text-slate-900 block text-sm mb-1">2. Calon Debitur Wiraswasta / UMKM</span>
+              <p class="text-slate-600">AO menganalisa mutasi <strong>Rekening Koran 3-6 bulan terakhir</strong> (rata-rata total kredit masuk) dikurangi beban HPP dan operasional usaha.</p>
+            </div>
+
+            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50">
+              <span class="font-bold text-slate-900 block text-sm mb-1">3. Verifikasi & Input ke Kalkulator DSR</span>
+              <p class="text-slate-600">Angka penghasilan bersih yang telah diverifikasi tersebut dimasukkan ke kotak <strong>"Estimasi Penghasilan Bersih"</strong> pada kalkulator DSR aplikasi ini untuk melihat kapasitas angsurannya.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: DPD & KOLEKTIBILITAS -->
+      <section id="dpd-dan-kol" class="kamus-item bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+        <div class="flex items-center gap-3 mb-4 pb-3 border-b border-slate-100">
+          <span class="article-number">04</span>
+          <div>
+            <h2 class="article-title">DPD & kolektibilitas kredit</h2>
+            <p class="text-xs text-slate-500">Kriteria Kualitas Kredit Berdasarkan Peraturan Otoritas Jasa Keuangan (POJK No. 40/POJK.03/2019)</p>
+          </div>
+        </div>
+
+        <div class="mb-4 text-xs text-slate-700 leading-relaxed">
+          <strong>Apa itu DPD (Days Past Due)?</strong><br>
+          DPD adalah jumlah hari keterlambatan pembayaran pokok dan/atau bunga terhitung sejak tanggal jatuh tempo pembayaran tagihan hingga tanggal penarikan data laporan.
+        </div>
+
+        <div class="space-y-3 text-xs">
+          <!-- Kol 1 -->
+          <div class="p-3.5 rounded-xl border border-emerald-200 bg-emerald-50/50 flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <span class="px-3 py-1 rounded-lg bg-emerald-600 text-white font-extrabold text-xs shrink-0">KOL 1</span>
+              <div>
+                <h4 class="font-bold text-emerald-950 text-sm">LANCAR (DPD: 0 Hari)</h4>
+                <p class="text-emerald-800 mt-0.5">Pembayaran pokok dan bunga tepat waktu. Rekam jejak debitur sangat bersih dan layak diproses kredit baru (*Green Flag*).</p>
+              </div>
+            </div>
+            <span class="text-emerald-700 font-bold text-[11px] whitespace-nowrap bg-emerald-100 px-2 py-1 rounded">Rekomendasi: PASS</span>
+          </div>
+
+          <!-- Kol 2 -->
+          <div class="p-3.5 rounded-xl border border-amber-200 bg-amber-50/50 flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <span class="px-3 py-1 rounded-lg bg-amber-500 text-white font-extrabold text-xs shrink-0">KOL 2</span>
+              <div>
+                <h4 class="font-bold text-amber-950 text-sm">DALAM PERHATIAN KHUSUS / DPK (DPD: 1 - 90 Hari)</h4>
+                <p class="text-amber-800 mt-0.5">Terdapat keterlambatan pembayaran pembayaran 1 hingga 90 hari. Sering terjadi pada paylater atau kelalaian tanggal cut-off. Di BPR, Kol 2 wajib menyertakan surat klarifikasi dan bukti lunas.</p>
+              </div>
+            </div>
+            <span class="text-amber-700 font-bold text-[11px] whitespace-nowrap bg-amber-100 px-2 py-1 rounded">Rekomendasi: CONDITIONAL</span>
+          </div>
+
+          <!-- Kol 3 -->
+          <div class="p-3.5 rounded-xl border border-rose-200 bg-rose-50/50 flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <span class="px-3 py-1 rounded-lg bg-rose-500 text-white font-extrabold text-xs shrink-0">KOL 3</span>
+              <div>
+                <h4 class="font-bold text-rose-950 text-sm">KURANG LANCAR (DPD: 91 - 120 Hari)</h4>
+                <p class="text-rose-800 mt-0.5">Tunggakan pokok dan/atau bunga telah melampaui 3 bulan. Termasuk kategori Non-Performing Loan (NPL). Bank wajib membentuk cadangan PPAP 15%.</p>
+              </div>
+            </div>
+            <span class="text-rose-700 font-bold text-[11px] whitespace-nowrap bg-rose-100 px-2 py-1 rounded">Rekomendasi: REJECT</span>
+          </div>
+
+          <!-- Kol 4 -->
+          <div class="p-3.5 rounded-xl border border-red-200 bg-red-50/50 flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <span class="px-3 py-1 rounded-lg bg-red-600 text-white font-extrabold text-xs shrink-0">KOL 4</span>
+              <div>
+                <h4 class="font-bold text-red-950 text-sm">DIRAGUKAN (DPD: 121 - 180 Hari)</h4>
+                <p class="text-red-800 mt-0.5">Kredit belum lunas setelah lebih dari 4-6 bulan dan agunan belum mencukupi untuk melunasi kewajiban. Wajib PPAP 50%.</p>
+              </div>
+            </div>
+            <span class="text-red-700 font-bold text-[11px] whitespace-nowrap bg-red-100 px-2 py-1 rounded">Rekomendasi: REJECT</span>
+          </div>
+
+          <!-- Kol 5 -->
+          <div class="p-3.5 rounded-xl border border-red-900/30 bg-red-100/60 flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <span class="px-3 py-1 rounded-lg bg-red-950 text-white font-extrabold text-xs shrink-0">KOL 5</span>
+              <div>
+                <h4 class="font-bold text-red-950 text-sm">MACET (DPD: > 180 Hari)</h4>
+                <p class="text-red-900 mt-0.5">Kredit macet total (*Default*). Fasilitas telah dilakukan upaya penagihan maksimal atau proses eksekusi agunan. Wajib PPAP 100%.</p>
+              </div>
+            </div>
+            <span class="text-red-900 font-bold text-[11px] whitespace-nowrap bg-red-200 px-2 py-1 rounded">Rekomendasi: REJECT / BLACKLIST</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: BAKI DEBET VS PLAFON -->
+      <section id="baki-debet-plafon" class="kamus-item bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+        <div class="flex items-center gap-3 mb-4 pb-3 border-b border-slate-100">
+          <span class="article-number">05</span>
+          <div>
+            <h2 class="article-title">Baki debet & plafon pinjaman</h2>
+            <p class="text-xs text-slate-500">Memahami arti angka-angka nominal kewajiban debitur</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <h4 class="font-bold text-slate-900 text-sm mb-1">Plafon Awal</h4>
+            <p class="text-slate-600 leading-relaxed">
+              Nominal maksimum kredit yang disepakati dalam Surat Perjanjian Kredit (Akad Kredit) saat pertama kali dicairkan oleh bank kepada debitur.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <h4 class="font-bold text-slate-900 text-sm mb-1">Plafon Efektif</h4>
+            <p class="text-slate-600 leading-relaxed">
+              Sisa batas penarikan kredit yang masih dapat ditarik oleh debitur (biasanya terdapat pada fasilitas rekening koran atau pinjaman bertahap).
+            </p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-indigo-50 border border-indigo-200">
+            <h4 class="font-bold text-indigo-950 text-sm mb-1">Baki Debet (Outstanding Balance)</h4>
+            <p class="text-indigo-800 leading-relaxed">
+              <strong>Sisa pokok hutang riil</strong> yang belum dilunasi debitur pada tanggal posisi data laporan. Inilah kewajiban pokok riil debitur saat ini.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 6: AGUNAN -->
+      <section id="agunan-kredit" class="kamus-item bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+        <div class="flex items-center gap-3 mb-4 pb-3 border-b border-slate-100">
+          <span class="article-number">06</span>
+          <div>
+            <h2 class="article-title">Agunan & jaminan kredit</h2>
+            <p class="text-xs text-slate-500">Jenis aset yang dijaminkan dan mekanisme yuridis pengikatannya</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs leading-relaxed text-slate-700">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <h4 class="font-bold text-slate-900 text-sm">Jenis Agunan yang Terdaftar di SLIK:</h4>
+            <ul class="list-disc list-inside space-y-1 text-slate-600">
+              <li><strong>Tanah & Bangunan:</strong> Bukti kepemilikan SHM (Sertipikat Hak Milik), SHGB (Hak Guna Bangunan), atau NIB. Diikat dengan <em>Hak Tanggungan (APHT)</em> di hadapan PPAT.</li>
+              <li><strong>Kendaraan Bermotor:</strong> Bukti kepemilikan BPKB mobil/motor. Diikat dengan <em>Akta Jaminan Fidusia</em> di Kemenkumham.</li>
+              <li><strong>Aset Likuid:</strong> Deposito Berjangka, Tabungan, Emas, atau Sukuk Ritel. Diikat dengan Surat Kuasa Mencairkan / Gadai.</li>
+            </ul>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <h4 class="font-bold text-slate-900 text-sm">Taksasi Nilai Agunan:</h4>
+            <ul class="list-disc list-inside space-y-1 text-slate-600">
+              <li><strong>Nilai NJOP:</strong> Nilai Jual Objek Pajak dari SPPT PBB (nilai acuan minimal pemerintah).</li>
+              <li><strong>Nilai Penilai Independen (Appraisal):</strong> Nilai pasar wajar (*Market Value*) dan nilai likuidasi yang ditaksir oleh Kantor Jasa Penilai Publik (KJPP) resmi.</li>
+              <li><strong>Paripasu:</strong> Agunan satu aset yang dijaminkan secara bersamaan ke beberapa kreditur secara proporsional.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 7: DSR & TAKEOVER -->
+      <section id="dsr-dan-takeover" class="kamus-item bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+        <div class="flex items-center gap-3 mb-4 pb-3 border-b border-slate-100">
+          <span class="article-number">07</span>
+          <div>
+            <h2 class="article-title">Memahami DSR & take-over</h2>
+            <p class="text-xs text-slate-500">Analisa kapasitas angsuran dan peluang pengalihan kredit ke BPR</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs text-slate-700 leading-relaxed">
+          <div>
+            <h4 class="font-bold text-slate-900 text-sm mb-2">Rumus Debt Service Ratio (DSR):</h4>
+            <div class="p-3 bg-slate-50 rounded-xl font-mono text-[11px] text-slate-800 border border-slate-200 mb-3">
+              DSR (%) = (Total Seluruh Angsuran Bulanan / Penghasilan Bersih Bulanan) × 100%
+            </div>
+            <div class="space-y-1.5 text-slate-600">
+              <div>• <strong>DSR &le; 40%:</strong> Kategori <em>AMAN (IDEAL)</em>. Standar aman perbankan yang direkomendasikan OJK.</div>
+              <div>• <strong>DSR 41% - 50%:</strong> Kategori <em>PERHATIAN (MODERATE)</em>. Masih dapat diproses dengan pertimbangan jaminan kuat.</div>
+              <div>• <strong>DSR &gt; 50%:</strong> Kategori <em>BERISIKO TINGGI (OVERINDEBTED)</em>. Debitur berisiko gagal bayar karena beban hutang melebihi separuh penghasilannya.</div>
+            </div>
+          </div>
+
+          <div>
+            <h4 class="font-bold text-slate-900 text-sm mb-2">Simulasi Take-Over oleh BPR:</h4>
+            <p class="text-slate-600 mb-3">
+              Jika calon debitur memiliki fasilitas kredit di lembaga lain (misal bank umum atau leasing) dengan suku bunga tinggi, BPR dapat menawarkan <strong>fasilitas Take-Over</strong>:
+            </p>
+            <div class="p-3 bg-indigo-50/70 border border-indigo-200 rounded-xl text-indigo-900">
+              Dengan mencentang kolom <strong>"Opsi Take-Over"</strong> di tabel fasilitas, beban angsuran bank lama akan langsung dikurangkan dari kewajiban berjalan, sehingga DSR debitur kembali sehat dan kapasitas pinjaman di BPR Anda meningkat!
+            </div>
+          </div>
+        </div>
+      </section></div><div id="search-empty" class="search-empty hidden"><svg class="icon " aria-hidden="true"><use href="#i-search"></use></svg><h2>Belum ada topik yang cocok.</h2><p>Coba kata yang lebih singkat atau jelajahi semua topik.</p><button id="reset-search" class="btn btn-primary">Tampilkan semua topik <svg class="icon " aria-hidden="true"><use href="#i-arrow"></use></svg></button></div><div class="library-end"><svg class="icon " aria-hidden="true"><use href="#i-book"></use></svg><span>Sudah menemukan yang Anda cari?</span><a href="index.html">Kembali ke analisis <svg class="icon " aria-hidden="true"><use href="#i-arrow"></use></svg></a></div></div></div></main><footer id="app-footer" class="site-footer no-print"><div class="footer-left"><span class="footer-copy">&copy; 2026 <strong>Wasis Sarwo Estu</strong> <span class="footer-separator">|</span> <span class="footer-company">PT ESTU WEB HOST</span></span></div><div class="footer-center"><span class="badge-bpr-hebat"><svg class="icon" aria-hidden="true"><use href="#i-spark"></use></svg> Dibuat gratis untuk BPR Hebat</span></div><div class="footer-right"><span>SLIK OJK Analyzer &bull; BPR Edition</span></div></footer></div><script src="js/ui.js"></script></body>
+</html>
