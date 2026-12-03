@@ -1,0 +1,25 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: slikparser-web:local
+    restart: unless-stopped
+    expose:
+      - "80"
+    networks:
+      - slikparser
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run --token ${CLOUDFLARE_TUNNEL_TOKEN:?CLOUDFLARE_TUNNEL_TOKEN belum diisi di file .env}
+    depends_on:
+      web:
+        condition: service_healthy
+    networks:
+      - slikparser
+
+networks:
+  slikparser:
+    driver: bridge

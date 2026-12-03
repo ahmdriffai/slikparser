@@ -13,3 +13,7 @@ Thumbs.db
 *.bak
 .kilo/
 node_modules/
+
+# Docker / Cloudflare Tunnel secrets
+.env
+!.env.example
